@@ -54,8 +54,8 @@ public final class DrawerState {
     public DrawerState(DrawerValue drawerValue, Function1<? super DrawerValue, Boolean> function1) {
         MutableState mutableStateOf$default;
         this.confirmStateChange = function1;
-        TweenSpec tweenSpec = NavigationDrawerKt.AnchoredDraggableDefaultAnimationSpec;
-        this.anchoredDraggableMotionSpec = tweenSpec;
+        TweenSpec access$getAnchoredDraggableDefaultAnimationSpec$p = NavigationDrawerKt.access$getAnchoredDraggableDefaultAnimationSpec$p();
+        this.anchoredDraggableMotionSpec = access$getAnchoredDraggableDefaultAnimationSpec$p;
         this.anchoredDraggableState = AnchoredDraggableKt.AnchoredDraggableState(drawerValue, new Function1() {
             @Override
             public final Object invoke(Object obj) {
@@ -64,11 +64,11 @@ public final class DrawerState {
         }, new Function0() {
             @Override
             public final Object invoke() {
-                float mo434toPx0680j_4;
-                mo434toPx0680j_4 = DrawerState.this.requireDensity().mo434toPx0680j_4(NavigationDrawerKt.DrawerVelocityThreshold);
-                return Float.valueOf(mo434toPx0680j_4);
+                float moNtoPx0680j_4;
+                moNtoPx0680j_4 = DrawerState.this.requireDensity().moNtoPx0680j_4(NavigationDrawerKt.access$getDrawerVelocityThreshold$p());
+                return Float.valueOf(moNtoPx0680j_4);
             }
-        }, tweenSpec, AnchoredDraggableDefaults.INSTANCE.getDecayAnimationSpec(), function1);
+        }, access$getAnchoredDraggableDefaultAnimationSpec$p, AnchoredDraggableDefaults.INSTANCE.getDecayAnimationSpec(), function1);
         this.offset = new State<Float>() {
             @Override
             public Float getValue() {
@@ -107,7 +107,7 @@ public final class DrawerState {
     }
 
     static final float anchoredDraggableState$lambda$1(float f) {
-        return f * NavigationDrawerKt.DrawerPositionalThreshold;
+        return f * NavigationDrawerKt.access$getDrawerPositionalThreshold$p();
     }
 
     public final boolean isOpen() {
