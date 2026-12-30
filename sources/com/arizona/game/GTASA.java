@@ -9,6 +9,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.Toast;
@@ -358,7 +359,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         FirebaseCrashlytics.getInstance().setCustomKeys(new CustomKeysAndValues.Builder().putString("Version:", BuildConfig.VERSION_NAME).putString("Package:", BuildConfig.APPLICATION_ID).build());
         this.uiElements.put(Integer.valueOf(UIElementID.INVENTORY.getId()), new EmptyScreen(this, UIElementID.INVENTORY.getId()));
         this.gameTestBackendHarness = GameTestBackendHarnessController.create(this);
-        getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambda27(this));
+        getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambdaN(this));
         if (Build.VERSION.SDK_INT >= 33) {
             this.gameBackCallback = new OnBackInvokedCallback() {
                 public final void onBackInvoked() {
@@ -498,7 +499,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     }
 
     public String GetAbstractionVersion() {
-        return "(release) 2.1 - v18.0.6";
+        return "(release) 2.1 - v18.0.7";
     }
 
     public void hideSystemUI() {
@@ -718,7 +719,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
             String str = Build.MANUFACTURER + StringUtils.PROCESS_POSTFIX_DELIMITER + Build.MODEL + StringUtils.PROCESS_POSTFIX_DELIMITER + getUniqueID() + StringUtils.PROCESS_POSTFIX_DELIMITER + (this.notifyChecker.isNotificationEnabled() ? "notify_on" : "notify_off");
             String hwidSourceId = getHwidSourceId();
             String string = PreferenceManager.getDefaultSharedPreferences(this).getString("token", "");
-            Log.i("InitSettingWrapper", "InitSetting called with the following arguments:\n1. Utf8 support: false\n2. Version: (release) 2.1 - v18.0.6\n3. Last element ID: " + UIElementID.getLastUIElementID() + "\n4. Device name: " + str + "\n5. Token: " + string + "\n6. Channels state: " + channelsState);
+            Log.i("InitSettingWrapper", "InitSetting called with the following arguments:\n1. Utf8 support: false\n2. Version: (release) 2.1 - v18.0.7\n3. Last element ID: " + UIElementID.getLastUIElementID() + "\n4. Device name: " + str + "\n5. Token: " + string + "\n6. Channels state: " + channelsState);
             InitSetting(false, UIElementID.getLastUIElementID(), str, string, channelsState, hwidSourceId);
             FirebaseCrashlytics.getInstance().setUserId(getUniqueID());
         } catch (LinkageError e) {
@@ -969,7 +970,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
         this.uiElementStore.onHostResumed();
         if (this.isInit) {
             hideSystemUI();
-            getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambda27(this));
+            getWindow().getDecorView().post(new GTASA$$ExternalSyntheticLambdaN(this));
         }
     }
 
@@ -981,6 +982,20 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
             crashReportingController.onPause();
         }
         super.onPause();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        try {
+            return super.dispatchTouchEvent(event);
+        } catch (IndexOutOfBoundsException | NullPointerException e) {
+            if (!AndroidTouchBug.matches(e)) {
+                throw e;
+            }
+            Log.w(TAG, "Touch event skipped after an Android framework error", e);
+            FirebaseCrashlytics.getInstance().recordException(e);
+            return true;
+        }
     }
 
     @Override

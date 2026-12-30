@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import com.google.gson.JsonParseException;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
@@ -53,30 +54,34 @@ public final class DialogSign extends AbstractDialog {
         Intrinsics.checkNotNullParameter(infoData, "infoData");
         Intrinsics.checkNotNullParameter(primaryButton, "primaryButton");
         Object obj = null;
-        View dialogLayout = LayoutInflater.from(targetActivity).inflate(R.layout.dialog_sign, (ViewGroup) null, false);
-        this.dialogLayout = dialogLayout;
-        DialogSignBinding bind = DialogSignBinding.bind(dialogLayout);
+        View inflate = LayoutInflater.from(targetActivity).inflate(R.layout.dialog_sign, (ViewGroup) null, false);
+        this.dialogLayout = inflate;
+        DialogSignBinding bind = DialogSignBinding.bind(inflate);
         Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
         this.binding = bind;
         if (MapperKt.isJsonValid(infoData) && !Intrinsics.areEqual(infoData, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(infoData, "{}") && infoData.length() != 0) {
-            obj = MapperKt.getGson().fromJson(infoData, (Class<Object>) DialogSignModel.class);
+            try {
+                obj = MapperKt.getGson().fromJson(infoData, (Class<Object>) DialogSignModel.class);
+            } catch (JsonParseException unused) {
+            }
         }
         DialogSignModel dialogSignModel = (DialogSignModel) obj;
         dialogSignModel = dialogSignModel == null ? new DialogSignModel(infoData, 0, null, 6, null) : dialogSignModel;
         this.dialogInfo = dialogSignModel;
         this.currentProgress = RangesKt.coerceIn(dialogSignModel.getValue(), 0, 100);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+        this.binding.getRoot().setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 DialogSign._init_$lambda$0(view);
             }
         });
+        View dialogLayout = this.dialogLayout;
         Intrinsics.checkNotNullExpressionValue(dialogLayout, "dialogLayout");
         SAMPUIElement.addViewToConstraintLayout$default(this, dialogLayout, -2, -2, false, 8, null);
         setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
         setupUi(header, primaryButton);
         setVisibility(true);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+        this.binding.getRoot().setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 DialogSign._init_$lambda$1(view);

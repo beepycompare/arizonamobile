@@ -451,7 +451,7 @@ public final class RewardsScreen extends SAMPUIElement {
 
     private final Integer parseColorOrNull(String str) {
         String obj;
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         if (str == null || (obj = StringsKt.trim((CharSequence) str).toString()) == null) {
             return null;
         }
@@ -465,12 +465,12 @@ public final class RewardsScreen extends SAMPUIElement {
             try {
                 Result.Companion companion = Result.Companion;
                 RewardsScreen rewardsScreen = this;
-                m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(Color.parseColor(obj)));
+                mNconstructorimpl = Result.mNconstructorimpl(Integer.valueOf(Color.parseColor(obj)));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
             }
-            return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
+            return Result.mNisFailureimpl(mNconstructorimpl) ? null : mNconstructorimpl;
         }
         return null;
     }
@@ -621,29 +621,29 @@ public final class RewardsScreen extends SAMPUIElement {
             if (r1 != 0) goto L26
             goto L31
         L26:
-            com.google.gson.Gson r1 = ru.mrlargha.commonui.utils.MapperKt.getGson()     // Catch: java.lang.Throwable -> L39
+            com.google.gson.Gson r1 = ru.mrlargha.commonui.utils.MapperKt.getGson()     // Catch: com.google.gson.JsonParseException -> L31 java.lang.Throwable -> L39
             java.lang.Class<ru.mrlargha.feature.rewards_screen.RewardSetsPageInfo> r2 = ru.mrlargha.feature.rewards_screen.RewardSetsPageInfo.class
-            java.lang.Object r5 = r1.fromJson(r5, r2)     // Catch: java.lang.Throwable -> L39
+            java.lang.Object r5 = r1.fromJson(r5, r2)     // Catch: com.google.gson.JsonParseException -> L31 java.lang.Throwable -> L39
             goto L32
         L31:
             r5 = r0
         L32:
             ru.mrlargha.feature.rewards_screen.RewardSetsPageInfo r5 = (ru.mrlargha.feature.rewards_screen.RewardSetsPageInfo) r5     // Catch: java.lang.Throwable -> L39
-            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)     // Catch: java.lang.Throwable -> L39
+            java.lang.Object r5 = kotlin.Result.mNconstructorimpl(r5)     // Catch: java.lang.Throwable -> L39
             goto L44
         L39:
             r5 = move-exception
             kotlin.Result$Companion r1 = kotlin.Result.Companion
             java.lang.Object r5 = kotlin.ResultKt.createFailure(r5)
-            java.lang.Object r5 = kotlin.Result.m9987constructorimpl(r5)
+            java.lang.Object r5 = kotlin.Result.mNconstructorimpl(r5)
         L44:
-            java.lang.Throwable r1 = kotlin.Result.m9990exceptionOrNullimpl(r5)
+            java.lang.Throwable r1 = kotlin.Result.mNexceptionOrNullimpl(r5)
             java.lang.String r2 = "RewardsScreen"
             if (r1 == 0) goto L51
             java.lang.String r3 = "Invalid sets page payload"
             android.util.Log.w(r2, r3, r1)
         L51:
-            boolean r1 = kotlin.Result.m9993isFailureimpl(r5)
+            boolean r1 = kotlin.Result.mNisFailureimpl(r5)
             if (r1 == 0) goto L58
             goto L59
         L58:

@@ -546,12 +546,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
             } else {
                 composer.useNode();
             }
-            Composer m4467constructorimpl = Updater.m4467constructorimpl(composer);
-            Updater.m4475setimpl(m4467constructorimpl, columnMeasurePolicy, ComposeUiNode.Companion.getSetMeasurePolicy());
-            Updater.m4475setimpl(m4467constructorimpl, currentCompositionLocalMap, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
-            Updater.m4475setimpl(m4467constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.Companion.getSetCompositeKeyHash());
-            Updater.m4473reconcileimpl(m4467constructorimpl, ComposeUiNode.Companion.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4475setimpl(m4467constructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
+            Composer mNconstructorimpl = Updater.mNconstructorimpl(composer);
+            Updater.mNsetimpl(mNconstructorimpl, columnMeasurePolicy, ComposeUiNode.Companion.getSetMeasurePolicy());
+            Updater.mNsetimpl(mNconstructorimpl, currentCompositionLocalMap, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
+            Updater.mNsetimpl(mNconstructorimpl, Integer.valueOf(hashCode), ComposeUiNode.Companion.getSetCompositeKeyHash());
+            Updater.mNreconcileimpl(mNconstructorimpl, ComposeUiNode.Companion.getApplyOnDeactivatedNodeAssertion());
+            Updater.mNsetimpl(mNconstructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, 1333584607, "C324@13707L16,325@13782L30,326@13855L21,327@13921L23,328@13987L14,322@13611L413:MainEntrench.kt#5ji0rp");
@@ -1417,11 +1417,16 @@ public final class MainEntrench extends Hilt_MainEntrench {
         Object systemService = context.getSystemService("connectivity");
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.net.ConnectivityManager");
         ConnectivityManager connectivityManager = (ConnectivityManager) systemService;
-        Network activeNetwork = connectivityManager.getActiveNetwork();
-        if (activeNetwork == null || (networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork)) == null) {
-            return false;
+        try {
+            Network activeNetwork = connectivityManager.getActiveNetwork();
+            if (activeNetwork == null || (networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork)) == null) {
+                return false;
+            }
+            return networkCapabilities.hasCapability(12);
+        } catch (SecurityException e) {
+            Log.w(TAG, "Unable to read network state", e);
+            return true;
         }
-        return networkCapabilities.hasCapability(12);
     }
 
     public final void setProgressVisible(boolean z) {
@@ -2134,7 +2139,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final NotificationLaunchAttribution readStoredNotificationLaunchAttribution() {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         Map<String, ?> all;
         String str;
         Long longOrNull;
@@ -2146,7 +2151,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             str = obj instanceof String ? (String) obj : null;
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
         if (str == null) {
             return null;
@@ -2162,16 +2167,16 @@ public final class MainEntrench extends Hilt_MainEntrench {
         Long longOrNull2 = toLongOrNull(all.get(PREF_NOTIFICATION_RECEIVED_AT_MILLIS));
         Object obj4 = all.get(PREF_NOTIFICATION_DID_REPORT_GAME_LAUNCH);
         Boolean bool = obj4 instanceof Boolean ? (Boolean) obj4 : null;
-        m9987constructorimpl = Result.m9987constructorimpl(new NotificationLaunchAttribution(str, str2, str3, longOrNull2, longValue, bool != null ? bool.booleanValue() : false));
-        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
-        if (m9990exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to read notification launch attribution", m9990exceptionOrNullimpl);
+        mNconstructorimpl = Result.mNconstructorimpl(new NotificationLaunchAttribution(str, str2, str3, longOrNull2, longValue, bool != null ? bool.booleanValue() : false));
+        Throwable mNexceptionOrNullimpl = Result.mNexceptionOrNullimpl(mNconstructorimpl);
+        if (mNexceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to read notification launch attribution", mNexceptionOrNullimpl);
         }
-        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
+        return Result.mNisFailureimpl(mNconstructorimpl) ? null : mNconstructorimpl;
     }
 
     private final void saveNotificationLaunchAttribution(NotificationLaunchAttribution notificationLaunchAttribution) {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             MainEntrench mainEntrench = this;
@@ -2181,31 +2186,31 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 putBoolean.remove(PREF_NOTIFICATION_RECEIVED_AT_MILLIS);
             }
             putBoolean.apply();
-            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
+            mNconstructorimpl = Result.mNconstructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
-        if (m9990exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to save notification launch attribution", m9990exceptionOrNullimpl);
+        Throwable mNexceptionOrNullimpl = Result.mNexceptionOrNullimpl(mNconstructorimpl);
+        if (mNexceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to save notification launch attribution", mNexceptionOrNullimpl);
         }
     }
 
     private final void clearStoredNotificationLaunchAttribution() {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             MainEntrench mainEntrench = this;
             getSharedPreferences(NOTIFICATION_ATTRIBUTION_PREFS_NAME, 0).edit().clear().apply();
-            m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
+            mNconstructorimpl = Result.mNconstructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
-        if (m9990exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to clear notification launch attribution", m9990exceptionOrNullimpl);
+        Throwable mNexceptionOrNullimpl = Result.mNexceptionOrNullimpl(mNconstructorimpl);
+        if (mNexceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to clear notification launch attribution", mNexceptionOrNullimpl);
         }
     }
 
@@ -2427,7 +2432,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final String getSavedAuthorizationNickname() {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         SharedPreferences sharedPreferences;
         Object obj;
         String obj2;
@@ -2439,7 +2444,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             obj = sharedPreferences.getAll().get(AUTH_SERVER_ID_KEY);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
         if (obj != null && (obj2 = obj.toString()) != null) {
             if (StringsKt.isBlank(obj2)) {
@@ -2455,12 +2460,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 if (optJSONObject == null || (str = optJSONObject.optString("username")) == null || StringsKt.isBlank(str)) {
                     str = null;
                 }
-                m9987constructorimpl = Result.m9987constructorimpl(str);
-                Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
-                if (m9990exceptionOrNullimpl != null) {
-                    Log.w(TAG, "Failed to read saved authorization nickname", m9990exceptionOrNullimpl);
+                mNconstructorimpl = Result.mNconstructorimpl(str);
+                Throwable mNexceptionOrNullimpl = Result.mNexceptionOrNullimpl(mNconstructorimpl);
+                if (mNexceptionOrNullimpl != null) {
+                    Log.w(TAG, "Failed to read saved authorization nickname", mNexceptionOrNullimpl);
                 }
-                return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
+                return Result.mNisFailureimpl(mNconstructorimpl) ? null : mNconstructorimpl;
             }
         }
         return null;

@@ -583,23 +583,23 @@ public final class UserInputDialog extends AbstractDialog {
                 if (r0 != 0) goto L23
                 goto L2e
             L23:
-                com.google.gson.Gson r0 = ru.mrlargha.commonui.utils.MapperKt.getGson()     // Catch: java.lang.Throwable -> L36
+                com.google.gson.Gson r0 = ru.mrlargha.commonui.utils.MapperKt.getGson()     // Catch: com.google.gson.JsonParseException -> L2e java.lang.Throwable -> L36
                 java.lang.Class<ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel> r1 = ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel.class
-                java.lang.Object r3 = r0.fromJson(r3, r1)     // Catch: java.lang.Throwable -> L36
+                java.lang.Object r3 = r0.fromJson(r3, r1)     // Catch: com.google.gson.JsonParseException -> L2e java.lang.Throwable -> L36
                 goto L2f
             L2e:
                 r3 = r2
             L2f:
                 ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel r3 = (ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel) r3     // Catch: java.lang.Throwable -> L36
-                java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)     // Catch: java.lang.Throwable -> L36
+                java.lang.Object r3 = kotlin.Result.mNconstructorimpl(r3)     // Catch: java.lang.Throwable -> L36
                 goto L41
             L36:
                 r3 = move-exception
                 kotlin.Result$Companion r0 = kotlin.Result.Companion
                 java.lang.Object r3 = kotlin.ResultKt.createFailure(r3)
-                java.lang.Object r3 = kotlin.Result.m9987constructorimpl(r3)
+                java.lang.Object r3 = kotlin.Result.mNconstructorimpl(r3)
             L41:
-                boolean r0 = kotlin.Result.m9993isFailureimpl(r3)
+                boolean r0 = kotlin.Result.mNisFailureimpl(r3)
                 if (r0 == 0) goto L48
                 goto L49
             L48:
@@ -663,22 +663,22 @@ public final class UserInputDialog extends AbstractDialog {
         }
 
         public final long calculateCommission(long j, int i) {
-            Long m9987constructorimpl;
+            Long mNconstructorimpl;
             if (j <= 0 || i <= 0) {
                 return 0L;
             }
             try {
                 Result.Companion companion = Result.Companion;
                 Companion companion2 = this;
-                m9987constructorimpl = Result.m9987constructorimpl(Long.valueOf(Math.multiplyExact(j, i) / 100));
+                mNconstructorimpl = Result.mNconstructorimpl(Long.valueOf(Math.multiplyExact(j, i) / 100));
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.Companion;
-                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
-                m9987constructorimpl = Long.MAX_VALUE;
+            if (Result.mNisFailureimpl(mNconstructorimpl)) {
+                mNconstructorimpl = Long.MAX_VALUE;
             }
-            return ((Number) m9987constructorimpl).longValue();
+            return ((Number) mNconstructorimpl).longValue();
         }
     }
 }

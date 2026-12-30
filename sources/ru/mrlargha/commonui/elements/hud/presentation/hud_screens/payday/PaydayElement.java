@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.media3.exoplayer.RendererCapabilities;
 import com.arizonagames.feature.arizona.newyearmail.NewYearMailProtocol;
 import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
+import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -393,7 +394,14 @@ public final class PaydayElement {
 
     public final void setInfo(String data) {
         Intrinsics.checkNotNullParameter(data, "data");
-        PaydayData paydayData = (PaydayData) ((!MapperKt.isJsonValid(data) || Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(data, "{}") || data.length() == 0) ? null : MapperKt.getGson().fromJson(data, (Class<Object>) PaydayData.class));
+        Object obj = null;
+        if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
+            try {
+                obj = MapperKt.getGson().fromJson(data, (Class<Object>) PaydayData.class);
+            } catch (JsonParseException unused) {
+            }
+        }
+        PaydayData paydayData = (PaydayData) obj;
         if (paydayData == null) {
             stopClock();
             setVisibility("0");

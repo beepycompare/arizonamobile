@@ -3,7 +3,7 @@ package ru.mrlargha.commonui.elements.trade.presentation.viewholder;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.widget.ImageView;
-import androidx.media3.extractor.ts.TsExtractor;
+import androidx.compose.runtime.GapComposerKt;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -20,7 +20,7 @@ import ru.mrlargha.commonui.databinding.ItemInventoryBinding;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.utils.UtilsKt;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.trade.presentation.viewholder.SendItemsViewHolder$bind$1$4", f = "SendItemsViewHolder.kt", i = {}, l = {127}, m = "invokeSuspend", n = {}, nl = {TsExtractor.TS_STREAM_TYPE_HDMV_DTS}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.trade.presentation.viewholder.SendItemsViewHolder$bind$1$4", f = "SendItemsViewHolder.kt", i = {}, l = {122}, m = "invokeSuspend", n = {}, nl = {GapComposerKt.nodeKey}, s = {}, v = 2)
 final class SendItemsViewHolder$bind$1$4 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final InventoryItem $itemVal;
     final ItemInventoryBinding $this_with;

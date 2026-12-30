@@ -1,5 +1,6 @@
 package ru.mrlargha.commonui.elements.dialogs;
 
+import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
@@ -65,7 +66,14 @@ public final class DialogListItemTabsKt {
         Intrinsics.checkNotNullParameter(info, "info");
         Intrinsics.checkNotNullParameter(leftButtonText, "leftButtonText");
         Intrinsics.checkNotNullParameter(rightButtonText, "rightButtonText");
-        InfoDialogPayload infoDialogPayload = (InfoDialogPayload) ((!MapperKt.isJsonValid(info) || Intrinsics.areEqual(info, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(info, "{}") || info.length() == 0) ? null : MapperKt.getGson().fromJson(info, (Class<Object>) InfoDialogPayload.class));
+        Object obj = null;
+        if (MapperKt.isJsonValid(info) && !Intrinsics.areEqual(info, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(info, "{}") && info.length() != 0) {
+            try {
+                obj = MapperKt.getGson().fromJson(info, (Class<Object>) InfoDialogPayload.class);
+            } catch (JsonParseException unused) {
+            }
+        }
+        InfoDialogPayload infoDialogPayload = (InfoDialogPayload) obj;
         if (infoDialogPayload == null || !infoDialogPayload.hasStructuredContent()) {
             return new ResolvedInfoDialogContent(caption, info, leftButtonText, rightButtonText);
         }

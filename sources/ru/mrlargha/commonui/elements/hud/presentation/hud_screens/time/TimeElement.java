@@ -8,6 +8,7 @@ import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
 import com.arizonagames.feature.arizona.newyearmail.NewYearMailProtocol;
 import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
+import com.google.gson.JsonParseException;
 import com.miami.game.core.connection.resolver.FirebaseConfigHelper;
 import com.squareup.picasso.Picasso;
 import java.util.Arrays;
@@ -93,7 +94,14 @@ public final class TimeElement {
     public final void setInfo(String data) {
         Intrinsics.checkNotNullParameter(data, "data");
         this.timesLeft = 0L;
-        setData((TimeData) ((!MapperKt.isJsonValid(data) || Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(data, "{}") || data.length() == 0) ? null : MapperKt.getGson().fromJson(data, (Class<Object>) TimeData.class)));
+        Object obj = null;
+        if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
+            try {
+                obj = MapperKt.getGson().fromJson(data, (Class<Object>) TimeData.class);
+            } catch (JsonParseException unused) {
+            }
+        }
+        setData((TimeData) obj);
     }
 
     private final void setData(TimeData timeData) {

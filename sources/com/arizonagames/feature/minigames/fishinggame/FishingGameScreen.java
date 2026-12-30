@@ -30,6 +30,7 @@ import com.arizonagames.feature.minigames.fishinggame.ui.FishingGaugeView;
 import com.arizonagames.feature.minigames.fishinggame.ui.FishingRaysView;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
+import com.google.gson.JsonParseException;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
@@ -278,13 +279,19 @@ public final class FishingGameScreen extends SAMPUIElement {
         Object obj = null;
         if (i == 0) {
             if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
-                obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishingInitDto.class);
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishingInitDto.class);
+                } catch (JsonParseException unused) {
+                }
             }
             start((FishingInitDto) obj);
         } else if (i != 1) {
         } else {
             if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
-                obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishingResultDto.class);
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishingResultDto.class);
+                } catch (JsonParseException unused2) {
+                }
             }
             onResult((FishingResultDto) obj);
         }

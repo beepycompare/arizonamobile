@@ -155,7 +155,7 @@ public final class CurrentContainer extends SAMPUIElement {
     */
     static final void createCurrentContainerItems$lambda$5(ru.mrlargha.feature.current_container.presentation.CurrentContainer r9, android.view.View r10) {
         /*
-            Method dump skipped, instructions count: 275
+            Method dump skipped, instructions count: 272
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.current_container.presentation.CurrentContainer.createCurrentContainerItems$lambda$5(ru.mrlargha.feature.current_container.presentation.CurrentContainer, android.view.View):void");

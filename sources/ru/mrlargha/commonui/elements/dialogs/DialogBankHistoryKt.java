@@ -2,6 +2,7 @@ package ru.mrlargha.commonui.elements.dialogs;
 
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
+import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -114,13 +115,20 @@ public final class DialogBankHistoryKt {
     }
 
     public static final DialogBankHistoryModel buildPayload(String str, String str2) {
-        DialogBankHistoryModel dialogBankHistoryModel = (DialogBankHistoryModel) ((!MapperKt.isJsonValid(str2) || Intrinsics.areEqual(str2, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(str2, "{}") || str2.length() == 0) ? null : MapperKt.getGson().fromJson(str2, (Class<Object>) DialogBankHistoryModel.class));
-        if (dialogBankHistoryModel != null) {
-            String header = dialogBankHistoryModel.getHeader();
+        DialogBankHistoryModel dialogBankHistoryModel = null;
+        if (MapperKt.isJsonValid(str2) && !Intrinsics.areEqual(str2, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str2, "{}") && str2.length() != 0) {
+            try {
+                dialogBankHistoryModel = MapperKt.getGson().fromJson(str2, (Class<DialogBankHistoryModel>) DialogBankHistoryModel.class);
+            } catch (JsonParseException unused) {
+            }
+        }
+        DialogBankHistoryModel dialogBankHistoryModel2 = dialogBankHistoryModel;
+        if (dialogBankHistoryModel2 != null) {
+            String header = dialogBankHistoryModel2.getHeader();
             if (StringsKt.isBlank(header)) {
                 header = str;
             }
-            DialogBankHistoryModel copy$default = DialogBankHistoryModel.copy$default(dialogBankHistoryModel, 0, header, 0, null, 13, null);
+            DialogBankHistoryModel copy$default = DialogBankHistoryModel.copy$default(dialogBankHistoryModel2, 0, header, 0, null, 13, null);
             if (copy$default != null) {
                 return copy$default;
             }

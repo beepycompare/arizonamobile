@@ -1,7 +1,6 @@
 package com.arizona.launcher;
 
 import android.util.Log;
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import com.arizona.launcher.UpdateService;
 import com.miami.game.core.settings.GameSeason;
 import com.miami.game.core.settings.GameSeasonSettings;
@@ -16,7 +15,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 @Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", "Lcom/arizona/launcher/UpdateService$ViceCityRequestResult;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.UpdateService$selectSeason$1", f = "UpdateService.kt", i = {}, l = {1016}, m = "invokeSuspend", n = {}, nl = {AnalyticsListener.EVENT_RENDERER_READY_CHANGED}, s = {}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.UpdateService$selectSeason$1", f = "UpdateService.kt", i = {}, l = {1040}, m = "invokeSuspend", n = {}, nl = {1057}, s = {}, v = 2)
 final class UpdateService$selectSeason$1 extends SuspendLambda implements Function1<Continuation<? super UpdateService.ViceCityRequestResult>, Object> {
     final String $seasonTag;
     int label;

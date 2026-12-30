@@ -23,6 +23,7 @@ import android.widget.TextView;
 import androidx.autofill.HintConstants;
 import androidx.core.content.ContextCompat;
 import androidx.core.internal.view.SupportMenu;
+import com.google.gson.JsonParseException;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -77,9 +78,9 @@ public final class DialogWithdraw extends AbstractDialog {
         Intrinsics.checkNotNullParameter(hintInput, "hintInput");
         this.passwordMode = z;
         Object obj = null;
-        View dialogLayout = LayoutInflater.from(targetActivity).inflate(R.layout.dialog_withdraw, (ViewGroup) null, false);
-        this.dialogLayout = dialogLayout;
-        DialogWithdrawBinding bind = DialogWithdrawBinding.bind(dialogLayout);
+        View inflate = LayoutInflater.from(targetActivity).inflate(R.layout.dialog_withdraw, (ViewGroup) null, false);
+        this.dialogLayout = inflate;
+        DialogWithdrawBinding bind = DialogWithdrawBinding.bind(inflate);
         Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
         this.binding = bind;
         this.scope = CoroutineScopeKt.CoroutineScope(Dispatchers.getMain());
@@ -87,34 +88,39 @@ public final class DialogWithdraw extends AbstractDialog {
         bind.buttons.button1.setAlpha(0.5f);
         bind.buttons.button1.setEnabled(false);
         if (MapperKt.isJsonValid(hintInput) && !Intrinsics.areEqual(hintInput, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(hintInput, "{}") && hintInput.length() != 0) {
-            obj = MapperKt.getGson().fromJson(hintInput, (Class<Object>) DialogWithdrawLimit.class);
+            try {
+                obj = MapperKt.getGson().fromJson(hintInput, (Class<Object>) DialogWithdrawLimit.class);
+            } catch (JsonParseException unused) {
+            }
         }
         this.limits = (DialogWithdrawLimit) obj;
+        View dialogLayout = this.dialogLayout;
         Intrinsics.checkNotNullExpressionValue(dialogLayout, "dialogLayout");
         SAMPUIElement.addViewToConstraintLayout$default(this, dialogLayout, -2, -2, false, 8, null);
         setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+        DialogWithdrawBinding dialogWithdrawBinding = this.binding;
+        dialogWithdrawBinding.getRoot().setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 DialogWithdraw.lambda$0$0(view);
             }
         });
-        dialogLayout.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+        this.dialogLayout.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
             @Override
             public final void onGlobalLayout() {
                 DialogWithdraw.lambda$0$1(DialogWithdraw.this);
             }
         });
-        bind.infoText.setText(info);
-        bind.infoText.setMovementMethod(new ScrollingMovementMethod());
-        bind.caption.setText(caption);
+        dialogWithdrawBinding.infoText.setText(info);
+        dialogWithdrawBinding.infoText.setMovementMethod(new ScrollingMovementMethod());
+        dialogWithdrawBinding.caption.setText(caption);
         setVisibility(true);
         SpannableString spannableString = leftButtonText;
         if (spannableString.length() == 0) {
-            bind.buttons.button1.setVisibility(8);
+            dialogWithdrawBinding.buttons.button1.setVisibility(8);
         } else {
-            bind.buttons.tvAccept.setText(spannableString);
-            bind.buttons.button1.setOnClickListener(new View.OnClickListener() {
+            dialogWithdrawBinding.buttons.tvAccept.setText(spannableString);
+            dialogWithdrawBinding.buttons.button1.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
                     DialogWithdraw.lambda$0$2(targetActivity, this, i2, view);
@@ -123,17 +129,17 @@ public final class DialogWithdraw extends AbstractDialog {
         }
         SpannableString spannableString2 = rightButtonText;
         if (spannableString2.length() == 0) {
-            bind.buttons.button2.setVisibility(8);
+            dialogWithdrawBinding.buttons.button2.setVisibility(8);
         } else {
-            bind.buttons.tvCancel.setText(spannableString2);
-            bind.buttons.button2.setOnClickListener(new View.OnClickListener() {
+            dialogWithdrawBinding.buttons.tvCancel.setText(spannableString2);
+            dialogWithdrawBinding.buttons.button2.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view) {
                     DialogWithdraw.lambda$0$3(targetActivity, this, i2, view);
                 }
             });
         }
-        bind.btnCancel.setOnClickListener(new View.OnClickListener() {
+        dialogWithdrawBinding.btnCancel.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
                 DialogWithdraw.lambda$0$4(targetActivity, this, i2, view);

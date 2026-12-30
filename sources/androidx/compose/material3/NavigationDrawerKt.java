@@ -127,10 +127,6 @@ public final class NavigationDrawerKt {
         return Unit.INSTANCE;
     }
 
-    public static final float access$getDrawerVelocityThreshold$p() {
-        return DrawerVelocityThreshold;
-    }
-
     static final boolean rememberDrawerState$lambda$1$lambda$0(DrawerValue drawerValue) {
         return true;
     }

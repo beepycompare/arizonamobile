@@ -5,7 +5,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.miami.game.core.connection.resolver.FirebaseConfigHelper", f = "FirebaseServerHandler.kt", i = {0, 0, 0, 0}, l = {350}, m = "fetchAndActivateWithRetry", n = {"minimumIntervalSeconds", "attempts", "attempt", "fetched"}, nl = {352}, s = {"J$0", "I$0", "I$2", "I$3"}, v = 2)
+@DebugMetadata(c = "com.miami.game.core.connection.resolver.FirebaseConfigHelper", f = "FirebaseServerHandler.kt", i = {0, 0, 0, 0}, l = {371}, m = "fetchAndActivateWithRetry", n = {"minimumIntervalSeconds", "attempts", "attempt", "fetched"}, nl = {373}, s = {"J$0", "I$0", "I$2", "I$3"}, v = 2)
 final class FirebaseConfigHelper$fetchAndActivateWithRetry$1 extends ContinuationImpl {
     int I$0;
     int I$1;

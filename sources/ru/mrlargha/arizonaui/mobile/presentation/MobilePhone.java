@@ -2,6 +2,7 @@ package ru.mrlargha.arizonaui.mobile.presentation;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.os.CountDownTimer;
 import android.os.SystemClock;
@@ -60,6 +61,7 @@ import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.utils.ConverterKt;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
+import ru.mrlargha.commonui.utils.ui.LazyBitmapDrawable;
 import ru.mrlargha.feature.mobile.R;
 import ru.mrlargha.feature.mobile.databinding.MobilePhoneBinding;
 import ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage;
@@ -543,16 +545,11 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
     }
 
     public final Drawable getBackground() {
-        Integer num = this.backgroundId;
-        if (num != null) {
-            Drawable drawable = ContextCompat.getDrawable(this.activity, this.pageBg.get(num.intValue()).intValue());
-            if (drawable != null) {
-                return drawable;
-            }
-        }
-        Drawable drawable2 = ContextCompat.getDrawable(this.activity, R.drawable.phone_bg_1);
-        Intrinsics.checkNotNull(drawable2);
-        return drawable2;
+        Integer num;
+        Resources resources = this.activity.getResources();
+        Intrinsics.checkNotNullExpressionValue(resources, "getResources(...)");
+        Integer num2 = this.backgroundId;
+        return new LazyBitmapDrawable(resources, (num2 == null || (num = (Integer) CollectionsKt.getOrNull(this.pageBg, num2.intValue())) == null) ? R.drawable.phone_bg_1 : num.intValue());
     }
 
     public final Activity getContext() {
@@ -706,7 +703,7 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
 
     public final void setScreenBackgroundId(int i) {
         this.backgroundId = Integer.valueOf(i);
-        this.mobilePhoneBinding.phoneBackground.setBackground(ContextCompat.getDrawable(this.activity, this.pageBg.get(i).intValue()));
+        this.mobilePhoneBinding.phoneBackground.setBackground(getBackground());
     }
 
     public final void setCaseId(int i) {

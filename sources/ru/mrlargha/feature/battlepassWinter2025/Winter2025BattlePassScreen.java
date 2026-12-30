@@ -523,8 +523,8 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
             }
         });
         this.purchaseController = battlePassPurchaseController;
-        WinterBattlepassPinkGiftDialogBinding mo12037getGiftDialogBinding = create.mo12037getGiftDialogBinding();
-        this.rodinaGiftDialog = mo12037getGiftDialogBinding != null ? new RodinaGiftDialog(mo12037getGiftDialogBinding, new Function3() {
+        WinterBattlepassPinkGiftDialogBinding moNgetGiftDialogBinding = create.moNgetGiftDialogBinding();
+        this.rodinaGiftDialog = moNgetGiftDialogBinding != null ? new RodinaGiftDialog(moNgetGiftDialogBinding, new Function3() {
             @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 Unit rodinaGiftDialog$lambda$0$0;
@@ -532,8 +532,8 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
                 return rodinaGiftDialog$lambda$0$0;
             }
         }) : null;
-        WinterBattlepassPinkPremiumLayoutBinding mo12038getPremiumPageBinding = create.mo12038getPremiumPageBinding();
-        this.rodinaPremiumPage = mo12038getPremiumPageBinding != null ? new RodinaPremiumPage(mo12038getPremiumPageBinding, new Function2() {
+        WinterBattlepassPinkPremiumLayoutBinding moNgetPremiumPageBinding = create.moNgetPremiumPageBinding();
+        this.rodinaPremiumPage = moNgetPremiumPageBinding != null ? new RodinaPremiumPage(moNgetPremiumPageBinding, new Function2() {
             @Override
             public final Object invoke(Object obj, Object obj2) {
                 Unit rodinaPremiumPage$lambda$0$0;
@@ -2409,7 +2409,10 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
         switch (i) {
             case 23:
                 if (MapperKt.isJsonValid(str) && !Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str, "{}") && str.length() != 0) {
-                    obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaPremiumScreenData.class);
+                    try {
+                        obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaPremiumScreenData.class);
+                    } catch (JsonParseException unused) {
+                    }
                 }
                 RodinaPremiumScreenData rodinaPremiumScreenData = (RodinaPremiumScreenData) obj;
                 if (rodinaPremiumScreenData == null || (rodinaPremiumPage = this.rodinaPremiumPage) == null) {
@@ -2435,7 +2438,10 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
                 return true;
             case 25:
                 if (MapperKt.isJsonValid(str) && !Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str, "{}") && str.length() != 0) {
-                    obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaRatingHeader.class);
+                    try {
+                        obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaRatingHeader.class);
+                    } catch (JsonParseException unused2) {
+                    }
                 }
                 RodinaRatingHeader rodinaRatingHeader = (RodinaRatingHeader) obj;
                 if (rodinaRatingHeader == null || (ratingPage = this.battlePassUi.getRatingPage()) == null) {
@@ -2445,7 +2451,10 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
                 return true;
             case 26:
                 if (MapperKt.isJsonValid(str) && !Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str, "{}") && str.length() != 0) {
-                    obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaRatingRows.class);
+                    try {
+                        obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaRatingRows.class);
+                    } catch (JsonParseException unused3) {
+                    }
                 }
                 RodinaRatingRows rodinaRatingRows = (RodinaRatingRows) obj;
                 if (rodinaRatingRows == null || (ratingPage2 = this.battlePassUi.getRatingPage()) == null) {
@@ -2455,7 +2464,10 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
                 return true;
             case 27:
                 if (MapperKt.isJsonValid(str) && !Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str, "{}") && str.length() != 0) {
-                    obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaGiftCheckResult.class);
+                    try {
+                        obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaGiftCheckResult.class);
+                    } catch (JsonParseException unused4) {
+                    }
                 }
                 RodinaGiftCheckResult rodinaGiftCheckResult = (RodinaGiftCheckResult) obj;
                 if (rodinaGiftCheckResult == null || (rodinaGiftDialog = this.rodinaGiftDialog) == null) {
@@ -2465,7 +2477,10 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
                 return true;
             case 28:
                 if (MapperKt.isJsonValid(str) && !Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str, "{}") && str.length() != 0) {
-                    obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaOpenPageData.class);
+                    try {
+                        obj = MapperKt.getGson().fromJson(str, (Class<Object>) RodinaOpenPageData.class);
+                    } catch (JsonParseException unused5) {
+                    }
                 }
                 RodinaOpenPageData rodinaOpenPageData = (RodinaOpenPageData) obj;
                 if (rodinaOpenPageData != null) {
@@ -2867,15 +2882,15 @@ public final class Winter2025BattlePassScreen extends SAMPUIElement {
     }
 
     private final Integer toColorOrNull(String str) {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(Color.parseColor(str != null ? StringsKt.trim((CharSequence) str).toString() : null)));
+            mNconstructorimpl = Result.mNconstructorimpl(Integer.valueOf(Color.parseColor(str != null ? StringsKt.trim((CharSequence) str).toString() : null)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9993isFailureimpl(m9987constructorimpl) ? null : m9987constructorimpl;
+        return Result.mNisFailureimpl(mNconstructorimpl) ? null : mNconstructorimpl;
     }
 
     private final void openModalWindow(BpModalWindowModel bpModalWindowModel) {

@@ -9,7 +9,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.MainEntrench$sendRequests$1", f = "MainEntrench.kt", i = {0, 0}, l = {1396}, m = "invokeSuspend", n = {"request", "it"}, nl = {1397}, s = {"L$2", "I$2"}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.MainEntrench$sendRequests$1", f = "MainEntrench.kt", i = {0, 0}, l = {1403}, m = "invokeSuspend", n = {"request", "it"}, nl = {1404}, s = {"L$2", "I$2"}, v = 2)
 final class MainEntrench$sendRequests$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final int $iterations;
     final RequestQueue $queue;
@@ -79,9 +79,9 @@ final class MainEntrench$sendRequests$1 extends SuspendLambda implements Functio
             r3 = r9
         L35:
             if (r1 >= r3) goto L69
-            com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda0 r9 = new com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda0
+            com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambdaN r9 = new com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambdaN
             r9.<init>()
-            com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda1 r6 = new com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda1
+            com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambdaN r6 = new com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambdaN
             r6.<init>()
             com.arizona.launcher.MainEntrench$sendRequests$1$1$request$1 r7 = new com.arizona.launcher.MainEntrench$sendRequests$1$1$request$1
             r7.<init>(r4, r9, r6)

@@ -1,5 +1,6 @@
 package ru.mrlargha.commonui.elements.trade.presentation;
 
+import androidx.appcompat.app.AppCompatDelegate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -18,7 +19,7 @@ import ru.mrlargha.commonui.domain.db.inventory.InventoryItemEntity;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItemKt;
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, d2 = {"<anonymous>", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$inventoryList$1", f = "TradeScreen.kt", i = {}, l = {105}, m = "invokeSuspend", n = {}, nl = {106}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$inventoryList$1", f = "TradeScreen.kt", i = {}, l = {107}, m = "invokeSuspend", n = {}, nl = {AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR}, s = {}, v = 2)
 final class TradeScreen$inventoryList$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super List<InventoryItem>>, Object> {
     int label;
     final TradeScreen this$0;

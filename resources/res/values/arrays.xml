@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <array name="res_0x7f030000_com_google_firebase_crashlytics_build_ids_arch">
+    <array name="res_com_google_firebase_crashlytics_build_ids_arch">
         <item>aarch64</item>
         <item>aarch64</item>
         <item>aarch64</item>
@@ -36,7 +36,7 @@
         <item>x86</item>
         <item>x86</item>
     </array>
-    <array name="res_0x7f030001_com_google_firebase_crashlytics_build_ids_build_id">
+    <array name="res_com_google_firebase_crashlytics_build_ids_build_id">
         <item>e3effad6e520baa84e5f29946b780b268258cc43</item>
         <item>e13b4e4b977b9cec393f3b1277a2ab50b466c15b</item>
         <item>a8bed1c6d879ca2a03a91b7fd072e57f799da3fe</item>
@@ -45,7 +45,7 @@
         <item>a7846ae06d6bf6cf63fa7c5e056b5de493c71567</item>
         <item>a50a621bac11d6b722ddfc5b67d243a0</item>
         <item>69ddcfdf107218859277e79e9d831a64fb01ad0b</item>
-        <item>e17d5e81bece612a3f73687fd90e85ba3adcebfb</item>
+        <item>a881debb3befcbe9a9a0e1f2a9c390441553cf3b</item>
         <item>b981932bf7d2e3cb86700ffee4637dbabc0c188d</item>
         <item>9b436ab3c2fbfd8a85d8d02da3409b8b3d2e8187</item>
         <item>efa30781e14db4e7db9bc665b0505834674ec668</item>
@@ -62,7 +62,7 @@
         <item>fa98a997cdd9b43f190a4bd20f3dad441b4062f0</item>
         <item>9a689a0bf501af72259e80f6df9c71c5</item>
         <item>eec038e47f2f26b111bece64cf90977deef9a15d</item>
-        <item>d235646bc77cb6b33c33ce91bef4e3f5f85c821c</item>
+        <item>19a289c5ccd6b16c55d9d04a0a1dd9e4fe23a67c</item>
         <item>1d2647a23afe83fbe61824bc33010ca69650dd95</item>
         <item>27f0219f2e9c2949a31c80690de15adf5cebc630</item>
         <item>8dd9900d641130c9f08077112c5bf224da4869bc</item>
@@ -72,7 +72,7 @@
         <item>2192e6828fd72bd7cfcf4bd7f983b691</item>
         <item>3727c2b55fbf4f49e82bf50453d4f1b95e669392</item>
     </array>
-    <array name="res_0x7f030002_com_google_firebase_crashlytics_build_ids_lib">
+    <array name="res_com_google_firebase_crashlytics_build_ids_lib">
         <item>libsigner.so</item>
         <item>libcrashlytics.so</item>
         <item>libcrashlytics-trampoline.so</item>

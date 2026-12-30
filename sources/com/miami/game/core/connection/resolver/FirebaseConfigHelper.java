@@ -52,7 +52,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 import org.json.JSONException;
 import org.json.JSONObject;
-@Metadata(d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0010$\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\b\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0002J(\u0010.\u001a\u00020/2\u0006\u00100\u001a\u00020\u00052\u0006\u00101\u001a\u00020\u00052\u0006\u00102\u001a\u00020\t2\b\b\u0002\u00103\u001a\u00020\u0005J\u000e\u00104\u001a\u00020\u00052\u0006\u00105\u001a\u00020\u0011J\f\u00106\u001a\u00020\u0013*\u00020\u0013H\u0002J\u0010\u00107\u001a\u0004\u0018\u00010\u00112\u0006\u00105\u001a\u00020\u0011J\f\u00108\u001a\u00020\u0005*\u00020\u0013H\u0002J\u0010\u00109\u001a\u00020\u00112\u0006\u0010:\u001a\u00020\u0013H\u0002J\u001a\u0010;\u001a\u000e\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u00110<H\u0086@¢\u0006\u0002\u0010=J\u0006\u0010>\u001a\u00020/J\u000e\u0010?\u001a\u00020\u0005H\u0082@¢\u0006\u0002\u0010=J\u000e\u0010@\u001a\u00020\u0005H\u0086@¢\u0006\u0002\u0010=J\b\u0010A\u001a\u00020BH\u0002J\u001e\u0010C\u001a\u00020\u00052\u0006\u0010D\u001a\u00020B2\u0006\u0010E\u001a\u00020FH\u0082@¢\u0006\u0002\u0010GJ\u0016\u0010H\u001a\b\u0012\u0004\u0012\u00020\"0!2\u0006\u0010D\u001a\u00020BH\u0002J\b\u0010I\u001a\u00020/H\u0002J\u0016\u0010J\u001a\u00020/2\f\u0010K\u001a\b\u0012\u0004\u0012\u00020\u00110'H\u0002J\u001a\u0010L\u001a\u000e\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u00110<H\u0086@¢\u0006\u0002\u0010=J\u0018\u0010M\u001a\b\u0012\u0004\u0012\u00020\u00110N2\b\b\u0002\u0010O\u001a\u00020\u0005H\u0002J\u0010\u0010P\u001a\u00020\u00112\b\b\u0002\u0010O\u001a\u00020\u0005J\u0006\u0010Q\u001a\u00020BJ\u0016\u0010R\u001a\b\u0012\u0004\u0012\u00020\u00110N2\b\b\u0002\u0010O\u001a\u00020\u0005J\u0006\u0010S\u001a\u00020\u0011J\u0006\u0010T\u001a\u00020\u0011J\u0006\u0010U\u001a\u00020\u0011R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\n\u001a\u00020\u000b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u000e\u0010\u000f\u001a\u0004\b\f\u0010\rR\u001a\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u00110\u0015X\u0082\u0004¢\u0006\u0002\n\u0000RN\u0010\u0016\u001aB\u0012\f\u0012\n \u0018*\u0004\u0018\u00010\u00130\u0013\u0012\f\u0012\n \u0018*\u0004\u0018\u00010\u00050\u0005 \u0018* \u0012\f\u0012\n \u0018*\u0004\u0018\u00010\u00130\u0013\u0012\f\u0012\n \u0018*\u0004\u0018\u00010\u00050\u0005\u0018\u00010\u00170\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010 \u001a\n\u0012\u0004\u0012\u00020\"\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010%\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110'0&X\u0082\u0004¢\u0006\u0002\n\u0000R\u001d\u0010(\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110'0)¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+R\u000e\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006V"}, d2 = {"Lcom/miami/game/core/connection/resolver/FirebaseConfigHelper;", "", "<init>", "()V", "isDebug", "", "isArizona", "isBrazil", "sharedPref", "Landroid/content/SharedPreferences;", "remoteConfig", "Lcom/google/firebase/remoteconfig/FirebaseRemoteConfig;", "getRemoteConfig", "()Lcom/google/firebase/remoteconfig/FirebaseRemoteConfig;", "remoteConfig$delegate", "Lkotlin/Lazy;", "getRawLink", "", "type", "Lcom/miami/game/core/connection/resolver/FirebaseConfigLinks;", "linkCache", "Ljava/util/concurrent/ConcurrentHashMap;", "unreachableLinks", "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;", "kotlin.jvm.PlatformType", "scope", "Lkotlinx/coroutines/CoroutineScope;", "hostRegex", "Lkotlin/text/Regex;", "remoteConfigReadyMutex", "Lkotlinx/coroutines/sync/Mutex;", "remoteConfigFetchTaskLock", "remoteConfigFetchTask", "Lcom/google/android/gms/tasks/Task;", "Ljava/lang/Void;", "remoteConfigReady", "remoteConfigListenerRegistered", "_remoteConfigUpdates", "Lkotlinx/coroutines/flow/MutableSharedFlow;", "", "remoteConfigUpdates", "Lkotlinx/coroutines/flow/SharedFlow;", "getRemoteConfigUpdates", "()Lkotlinx/coroutines/flow/SharedFlow;", "httpClient", "Lokhttp3/OkHttpClient;", "setDebug", "", "debug", "arizona", "sharedPreferences", "brazil", "isServiceAvailable", ImagesContract.URL, "toReserve", "extractHost", "hasReserve", "fetchLink", "primary", "bootstrap", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onAllHostsUnreachable", "refreshStaleAddresses", "awaitRemoteConfigReady", "startupIntervalSeconds", "", "fetchAndActivateWithRetry", "minimumIntervalSeconds", "attempts", "", "(JILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "currentOrStartRemoteConfigFetch", "registerRemoteConfigUpdates", "publishRemoteConfigUpdate", "updatedKeys", "fetchAll", "getResourceUrls", "", "useDebug", "getProjectResourceUrl", "getLauncherResourceGeneration", "getProjectResourceUrls", "getServerApiUrl", "getHudPingUrl", "getChannelsState", "connection-resolver"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010$\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\b\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0014\u001a\u00020\u00132\u0006\u0010\u0015\u001a\u00020\u0012H\u0002J\b\u0010\u0016\u001a\u00020\u0017H\u0002J(\u00101\u001a\u00020\u00172\u0006\u00102\u001a\u00020\u00052\u0006\u00103\u001a\u00020\u00052\u0006\u00104\u001a\u00020\t2\b\b\u0002\u00105\u001a\u00020\u0005J\u000e\u00106\u001a\u00020\u00052\u0006\u00107\u001a\u00020\u0013J\f\u00108\u001a\u00020\u0012*\u00020\u0012H\u0002J\u0010\u00109\u001a\u0004\u0018\u00010\u00132\u0006\u00107\u001a\u00020\u0013J\f\u0010:\u001a\u00020\u0005*\u00020\u0012H\u0002J\u0010\u0010;\u001a\u00020\u00132\u0006\u0010<\u001a\u00020\u0012H\u0002J\u001a\u0010=\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00130>H\u0086@¢\u0006\u0002\u0010?J\u0006\u0010@\u001a\u00020\u0017J\u000e\u0010A\u001a\u00020\u0005H\u0082@¢\u0006\u0002\u0010?J\u000e\u0010B\u001a\u00020\u0005H\u0086@¢\u0006\u0002\u0010?J\b\u0010C\u001a\u00020DH\u0002J\u001e\u0010E\u001a\u00020\u00052\u0006\u0010F\u001a\u00020D2\u0006\u0010G\u001a\u00020HH\u0082@¢\u0006\u0002\u0010IJ\u0016\u0010J\u001a\b\u0012\u0004\u0012\u00020%0$2\u0006\u0010F\u001a\u00020DH\u0002J\b\u0010K\u001a\u00020\u0017H\u0002J\u0016\u0010L\u001a\u00020\u00172\f\u0010M\u001a\b\u0012\u0004\u0012\u00020\u00130*H\u0002J\u001a\u0010N\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00130>H\u0086@¢\u0006\u0002\u0010?J\u0018\u0010O\u001a\b\u0012\u0004\u0012\u00020\u00130P2\b\b\u0002\u0010Q\u001a\u00020\u0005H\u0002J\u0010\u0010R\u001a\u00020\u00132\b\b\u0002\u0010Q\u001a\u00020\u0005J\u0006\u0010S\u001a\u00020DJ\u0016\u0010T\u001a\b\u0012\u0004\u0012\u00020\u00130P2\b\b\u0002\u0010Q\u001a\u00020\u0005J\u0006\u0010U\u001a\u00020\u0013J\u0006\u0010V\u001a\u00020\u0013J\u0006\u0010W\u001a\u00020\u0013R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\n\u001a\u00020\u000b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u000e\u0010\u000f\u001a\u0004\b\f\u0010\rR\u001a\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00130\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00130\u0011X\u0082\u0004¢\u0006\u0002\n\u0000RN\u0010\u0019\u001aB\u0012\f\u0012\n \u001b*\u0004\u0018\u00010\u00120\u0012\u0012\f\u0012\n \u001b*\u0004\u0018\u00010\u00050\u0005 \u001b* \u0012\f\u0012\n \u001b*\u0004\u0018\u00010\u00120\u0012\u0012\f\u0012\n \u001b*\u0004\u0018\u00010\u00050\u0005\u0018\u00010\u001a0\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010#\u001a\n\u0012\u0004\u0012\u00020%\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010(\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00130*0)X\u0082\u0004¢\u0006\u0002\n\u0000R\u001d\u0010+\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00130*0,¢\u0006\b\n\u0000\u001a\u0004\b-\u0010.R\u000e\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006X"}, d2 = {"Lcom/miami/game/core/connection/resolver/FirebaseConfigHelper;", "", "<init>", "()V", "isDebug", "", "isArizona", "isBrazil", "sharedPref", "Landroid/content/SharedPreferences;", "remoteConfig", "Lcom/google/firebase/remoteconfig/FirebaseRemoteConfig;", "getRemoteConfig", "()Lcom/google/firebase/remoteconfig/FirebaseRemoteConfig;", "remoteConfig$delegate", "Lkotlin/Lazy;", "rawLinks", "Ljava/util/concurrent/ConcurrentHashMap;", "Lcom/miami/game/core/connection/resolver/FirebaseConfigLinks;", "", "getRawLink", "type", "forgetRawLinks", "", "linkCache", "unreachableLinks", "Ljava/util/concurrent/ConcurrentHashMap$KeySetView;", "kotlin.jvm.PlatformType", "scope", "Lkotlinx/coroutines/CoroutineScope;", "hostRegex", "Lkotlin/text/Regex;", "remoteConfigReadyMutex", "Lkotlinx/coroutines/sync/Mutex;", "remoteConfigFetchTaskLock", "remoteConfigFetchTask", "Lcom/google/android/gms/tasks/Task;", "Ljava/lang/Void;", "remoteConfigReady", "remoteConfigListenerRegistered", "_remoteConfigUpdates", "Lkotlinx/coroutines/flow/MutableSharedFlow;", "", "remoteConfigUpdates", "Lkotlinx/coroutines/flow/SharedFlow;", "getRemoteConfigUpdates", "()Lkotlinx/coroutines/flow/SharedFlow;", "httpClient", "Lokhttp3/OkHttpClient;", "setDebug", "debug", "arizona", "sharedPreferences", "brazil", "isServiceAvailable", ImagesContract.URL, "toReserve", "extractHost", "hasReserve", "fetchLink", "primary", "bootstrap", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onAllHostsUnreachable", "refreshStaleAddresses", "awaitRemoteConfigReady", "startupIntervalSeconds", "", "fetchAndActivateWithRetry", "minimumIntervalSeconds", "attempts", "", "(JILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "currentOrStartRemoteConfigFetch", "registerRemoteConfigUpdates", "publishRemoteConfigUpdate", "updatedKeys", "fetchAll", "getResourceUrls", "", "useDebug", "getProjectResourceUrl", "getLauncherResourceGeneration", "getProjectResourceUrls", "getServerApiUrl", "getHudPingUrl", "getChannelsState", "connection-resolver"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class FirebaseConfigHelper {
     private static final MutableSharedFlow<Set<String>> _remoteConfigUpdates;
     private static final OkHttpClient httpClient;
@@ -73,6 +73,7 @@ public final class FirebaseConfigHelper {
             return firebaseRemoteConfig;
         }
     });
+    private static volatile ConcurrentHashMap<FirebaseConfigLinks, String> rawLinks = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<FirebaseConfigLinks, String> linkCache = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap.KeySetView<FirebaseConfigLinks, Boolean> unreachableLinks = ConcurrentHashMap.newKeySet();
     private static final CoroutineScope scope = CoroutineScopeKt.CoroutineScope(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null).plus(Dispatchers.getIO()));
@@ -123,9 +124,22 @@ public final class FirebaseConfigHelper {
     }
 
     public final String getRawLink(FirebaseConfigLinks firebaseConfigLinks) {
-        String string = getRemoteConfig().getString(firebaseConfigLinks.getKey());
-        Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
-        return string;
+        ConcurrentHashMap<FirebaseConfigLinks, String> concurrentHashMap = rawLinks;
+        String str = concurrentHashMap.get(firebaseConfigLinks);
+        if (str == null) {
+            String string = getRemoteConfig().getString(firebaseConfigLinks.getKey());
+            Intrinsics.checkNotNull(string);
+            if (!StringsKt.isBlank(string)) {
+                concurrentHashMap.put(firebaseConfigLinks, string);
+            }
+            Intrinsics.checkNotNullExpressionValue(string, "also(...)");
+            return string;
+        }
+        return str;
+    }
+
+    private final void forgetRawLinks() {
+        rawLinks = new ConcurrentHashMap<>();
     }
 
     public final SharedFlow<Set<String>> getRemoteConfigUpdates() {
@@ -224,19 +238,19 @@ public final class FirebaseConfigHelper {
     }
 
     public final boolean hasReserve(FirebaseConfigLinks firebaseConfigLinks) {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         try {
             Result.Companion companion = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(INSTANCE.toReserve(firebaseConfigLinks));
+            mNconstructorimpl = Result.mNconstructorimpl(INSTANCE.toReserve(firebaseConfigLinks));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9994isSuccessimpl(m9987constructorimpl);
+        return Result.mNisSuccessimpl(mNconstructorimpl);
     }
 
     public final String fetchLink(FirebaseConfigLinks firebaseConfigLinks) {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         String rawLink = getRawLink(firebaseConfigLinks);
         unreachableLinks.remove(firebaseConfigLinks);
         if (isServiceAvailable(rawLink)) {
@@ -245,15 +259,15 @@ public final class FirebaseConfigHelper {
         try {
             Result.Companion companion = Result.Companion;
             FirebaseConfigHelper firebaseConfigHelper = this;
-            m9987constructorimpl = Result.m9987constructorimpl(getRawLink(toReserve(firebaseConfigLinks)));
+            mNconstructorimpl = Result.mNconstructorimpl(getRawLink(toReserve(firebaseConfigLinks)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
-            m9987constructorimpl = null;
+        if (Result.mNisFailureimpl(mNconstructorimpl)) {
+            mNconstructorimpl = null;
         }
-        String str = (String) m9987constructorimpl;
+        String str = (String) mNconstructorimpl;
         if (str != null && isServiceAvailable(str)) {
             Log.w("FirebaseSrvHandler", "fetchLink: primary=" + firebaseConfigLinks.getKey() + " down, fall back to reserve");
             return str;
@@ -411,10 +425,15 @@ public final class FirebaseConfigHelper {
     */
     public final java.lang.Object fetchAndActivateWithRetry(long r12, int r14, kotlin.coroutines.Continuation<? super java.lang.Boolean> r15) {
         /*
-            Method dump skipped, instructions count: 277
+            Method dump skipped, instructions count: 288
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.connection.resolver.FirebaseConfigHelper.fetchAndActivateWithRetry(long, int, kotlin.coroutines.Continuation):java.lang.Object");
+    }
+
+    public static final void fetchAndActivateWithRetry$lambda$0$0(Task it) {
+        Intrinsics.checkNotNullParameter(it, "it");
+        INSTANCE.forgetRawLinks();
     }
 
     private final Task<Void> currentOrStartRemoteConfigFetch(long j) {
@@ -460,6 +479,7 @@ public final class FirebaseConfigHelper {
     }
 
     public final void publishRemoteConfigUpdate(Set<String> set) {
+        forgetRawLinks();
         Log.d("FirebaseSrvHandler", "remoteConfigUpdate: activated keys=" + set);
         _remoteConfigUpdates.tryEmit(set);
     }
@@ -572,7 +592,7 @@ public final class FirebaseConfigHelper {
     }
 
     static final CharSequence getChannelsState$lambda$0(FirebaseConfigLinks linkType) {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         Intrinsics.checkNotNullParameter(linkType, "linkType");
         String str = linkCache.get(linkType);
         if (str == null) {
@@ -582,15 +602,15 @@ public final class FirebaseConfigHelper {
         String rawLink = firebaseConfigHelper.getRawLink(linkType);
         try {
             Result.Companion companion = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(firebaseConfigHelper.getRawLink(firebaseConfigHelper.toReserve(linkType)));
+            mNconstructorimpl = Result.mNconstructorimpl(firebaseConfigHelper.getRawLink(firebaseConfigHelper.toReserve(linkType)));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
-            m9987constructorimpl = null;
+        if (Result.mNisFailureimpl(mNconstructorimpl)) {
+            mNconstructorimpl = null;
         }
-        String str2 = (String) m9987constructorimpl;
+        String str2 = (String) mNconstructorimpl;
         if (!Intrinsics.areEqual(str, rawLink) && Intrinsics.areEqual(str, str2)) {
             return "1";
         }

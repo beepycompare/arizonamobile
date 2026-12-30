@@ -455,9 +455,12 @@ public final class SettingsAdapter extends RecyclerView.Adapter<SettingItemViewH
     }
 
     private final void savedSelectInList(int i, int i2) {
-        SettingType type = this.settingItems.get(i).getType();
-        Intrinsics.checkNotNull(type, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.settingsMenu.model.SettingType.SettingSelector");
-        SettingType.SettingSelector settingSelector = (SettingType.SettingSelector) type;
+        SettingItemModel settingItemModel = (SettingItemModel) CollectionsKt.getOrNull(this.settingItems, i);
+        SettingType type = settingItemModel != null ? settingItemModel.getType() : null;
+        SettingType.SettingSelector settingSelector = type instanceof SettingType.SettingSelector ? (SettingType.SettingSelector) type : null;
+        if (settingSelector == null) {
+            return;
+        }
         settingSelector.setIndexSelect(i2);
         updateSettings(i, settingSelector);
     }

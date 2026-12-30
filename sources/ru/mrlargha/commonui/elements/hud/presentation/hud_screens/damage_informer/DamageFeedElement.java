@@ -13,6 +13,7 @@ import android.widget.TextView;
 import com.arizonagames.feature.minigames.fishinggame.FishingGameProtocol;
 import com.bumptech.glide.Glide;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -533,6 +534,13 @@ public final class DamageFeedElement {
 
     public final void setInfo(String data) {
         Intrinsics.checkNotNullParameter(data, "data");
-        addItem((DamageLogItem) ((!MapperKt.isJsonValid(data) || Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(data, "{}") || data.length() == 0) ? null : MapperKt.getGson().fromJson(data, (Class<Object>) DamageLogItem.class)));
+        Object obj = null;
+        if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
+            try {
+                obj = MapperKt.getGson().fromJson(data, (Class<Object>) DamageLogItem.class);
+            } catch (JsonParseException unused) {
+            }
+        }
+        addItem((DamageLogItem) obj);
     }
 }

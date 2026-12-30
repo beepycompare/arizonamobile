@@ -5,7 +5,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.UpdateService", f = "UpdateService.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {633}, m = "prepareGameUpdateCheck", n = {"response", "server", "kind", "evaluation", "viceResponse", "operationToken", "migrationPending", "generationIncomplete", "viceEnabled"}, nl = {713}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "J$0", "I$0", "I$1", "Z$0"}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.UpdateService", f = "UpdateService.kt", i = {0, 0, 0, 0, 0, 0, 0, 0, 0}, l = {657}, m = "prepareGameUpdateCheck", n = {"response", "server", "kind", "evaluation", "viceResponse", "operationToken", "migrationPending", "generationIncomplete", "viceEnabled"}, nl = {737}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "J$0", "I$0", "I$1", "Z$0"}, v = 2)
 final class UpdateService$prepareGameUpdateCheck$1 extends ContinuationImpl {
     int I$0;
     int I$1;

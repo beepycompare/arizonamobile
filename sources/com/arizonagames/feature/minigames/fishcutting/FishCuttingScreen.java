@@ -46,6 +46,7 @@ import com.arizonagames.feature.minigames.fishcutting.ui.CuttingRaysView;
 import com.arizonagames.feature.minigames.fishcutting.ui.FishBoardView;
 import com.google.firebase.messaging.Constants;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.google.gson.JsonParseException;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -330,13 +331,19 @@ public final class FishCuttingScreen extends SAMPUIElement {
         Object obj = null;
         if (i == 0) {
             if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
-                obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishCuttingInitDto.class);
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishCuttingInitDto.class);
+                } catch (JsonParseException unused) {
+                }
             }
             initialize((FishCuttingInitDto) obj);
         } else if (i != 1) {
         } else {
             if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
-                obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishCuttingResultDto.class);
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) FishCuttingResultDto.class);
+                } catch (JsonParseException unused2) {
+                }
             }
             onResult((FishCuttingResultDto) obj);
         }
@@ -1012,7 +1019,7 @@ public final class FishCuttingScreen extends SAMPUIElement {
     }
 
     private final Map<String, FishMeta> metaCatalog() {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         Map<String, FishMeta> parse;
         Map<String, FishMeta> map = metaCache;
         if (map == null) {
@@ -1026,15 +1033,15 @@ public final class FishCuttingScreen extends SAMPUIElement {
                 BufferedReader bufferedReader = inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
                 String readText = TextStreamsKt.readText(bufferedReader);
                 CloseableKt.closeFinally(bufferedReader, null);
-                m9987constructorimpl = Result.m9987constructorimpl(readText);
+                mNconstructorimpl = Result.mNconstructorimpl(readText);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9993isFailureimpl(m9987constructorimpl)) {
-                m9987constructorimpl = null;
+            if (Result.mNisFailureimpl(mNconstructorimpl)) {
+                mNconstructorimpl = null;
             }
-            String str = (String) m9987constructorimpl;
+            String str = (String) mNconstructorimpl;
             if (str != null && (parse = FishMetaCatalog.INSTANCE.parse(str)) != null) {
                 if (parse.isEmpty()) {
                     parse = null;

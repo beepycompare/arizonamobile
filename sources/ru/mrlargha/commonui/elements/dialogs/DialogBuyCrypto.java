@@ -16,6 +16,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.gson.JsonParseException;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -551,12 +552,12 @@ public final class DialogBuyCrypto extends AbstractDialog {
     private final DialogBuyCryptoModel buildDialogInfo(String str, String str2, String str3, String str4, DialogInputHeaderInfo dialogInputHeaderInfo) {
         DialogBuyCryptoModel withDefaults;
         DialogBuyCryptoModel dialogBuyCryptoModel = null;
-        dialogBuyCryptoModel = null;
-        dialogBuyCryptoModel = null;
-        dialogBuyCryptoModel = null;
         DialogBuyCryptoHeaderInfo cryptoHeaderInfo = dialogInputHeaderInfo != null ? toCryptoHeaderInfo(dialogInputHeaderInfo) : null;
         if (MapperKt.isJsonValid(str2) && !Intrinsics.areEqual(str2, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str2, "{}") && str2.length() != 0) {
-            dialogBuyCryptoModel = MapperKt.getGson().fromJson(str2, (Class<DialogBuyCryptoModel>) DialogBuyCryptoModel.class);
+            try {
+                dialogBuyCryptoModel = MapperKt.getGson().fromJson(str2, (Class<DialogBuyCryptoModel>) DialogBuyCryptoModel.class);
+            } catch (JsonParseException unused) {
+            }
         }
         DialogBuyCryptoModel dialogBuyCryptoModel2 = dialogBuyCryptoModel;
         return (dialogBuyCryptoModel2 == null || (withDefaults = withDefaults(dialogBuyCryptoModel2, str, str3, str4, cryptoHeaderInfo)) == null) ? toLegacyDialogInfo(str2, str, str3, str4, cryptoHeaderInfo) : withDefaults;
@@ -755,7 +756,7 @@ public final class DialogBuyCrypto extends AbstractDialog {
     }
 
     private final long applyCommission(long j, int i) {
-        Long m9987constructorimpl;
+        Long mNconstructorimpl;
         if (j <= 0 || i <= 0) {
             return RangesKt.coerceAtLeast(j, 0L);
         }
@@ -763,15 +764,15 @@ public final class DialogBuyCrypto extends AbstractDialog {
         try {
             Result.Companion companion = Result.Companion;
             DialogBuyCrypto dialogBuyCrypto = this;
-            m9987constructorimpl = Result.m9987constructorimpl(Long.valueOf(Math.multiplyExact(j, j2) / 100));
+            mNconstructorimpl = Result.mNconstructorimpl(Long.valueOf(Math.multiplyExact(j, j2) / 100));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
-            m9987constructorimpl = Long.MAX_VALUE;
+        if (Result.mNisFailureimpl(mNconstructorimpl)) {
+            mNconstructorimpl = Long.MAX_VALUE;
         }
-        return ((Number) m9987constructorimpl).longValue();
+        return ((Number) mNconstructorimpl).longValue();
     }
 
     private final Long firstMoneyValue(List<Regex> list, String str) {

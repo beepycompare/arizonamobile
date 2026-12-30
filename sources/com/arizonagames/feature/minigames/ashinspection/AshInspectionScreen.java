@@ -35,6 +35,7 @@ import com.arizonagames.feature.minigames.ashinspection.ui.AshSceneView;
 import com.arizonagames.feature.minigames.ashinspection.ui.AshStampView;
 import com.arizonagames.feature.minigames.ashinspection.ui.AshTimerView;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -906,7 +907,14 @@ public final class AshInspectionScreen extends SAMPUIElement {
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
-            start((AshInspectionStartDto) ((!MapperKt.isJsonValid(data) || Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(data, "{}") || data.length() == 0) ? null : MapperKt.getGson().fromJson(data, (Class<Object>) AshInspectionStartDto.class)));
+            Object obj = null;
+            if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) AshInspectionStartDto.class);
+                } catch (JsonParseException unused) {
+                }
+            }
+            start((AshInspectionStartDto) obj);
         }
     }
 }

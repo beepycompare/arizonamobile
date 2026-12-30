@@ -12,6 +12,7 @@ import androidx.core.content.res.ResourcesCompat;
 import androidx.core.widget.TextViewCompat;
 import com.arizonagames.feature.arizona.giftnote.GiftNoteContent;
 import com.arizonagames.feature.arizona.giftnote.databinding.GiftNoteScreenBinding;
+import com.google.gson.JsonParseException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -112,7 +113,7 @@ public final class GiftNoteScreen extends SAMPUIElement {
     }
 
     private final void loadHandwriting(Pair<? extends TextView, Integer>... pairArr) {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         this.binding.giftNoteContent.setAlpha(0.0f);
         this.fontsLeft = pairArr.length;
         this.handler.postDelayed(new Runnable() {
@@ -149,12 +150,12 @@ public final class GiftNoteScreen extends SAMPUIElement {
                         GiftNoteScreen.this.onFontReady();
                     }
                 }, this.handler);
-                m9987constructorimpl = Result.m9987constructorimpl(Unit.INSTANCE);
+                mNconstructorimpl = Result.mNconstructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9990exceptionOrNullimpl(m9987constructorimpl) != null) {
+            if (Result.mNexceptionOrNullimpl(mNconstructorimpl) != null) {
                 onFontReady();
             }
         }
@@ -211,7 +212,14 @@ public final class GiftNoteScreen extends SAMPUIElement {
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
-            show((GiftNoteDto) ((!MapperKt.isJsonValid(data) || Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(data, "{}") || data.length() == 0) ? null : MapperKt.getGson().fromJson(data, (Class<Object>) GiftNoteDto.class)));
+            Object obj = null;
+            if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) GiftNoteDto.class);
+                } catch (JsonParseException unused) {
+                }
+            }
+            show((GiftNoteDto) obj);
         }
     }
 }

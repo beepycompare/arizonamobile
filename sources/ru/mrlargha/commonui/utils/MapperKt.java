@@ -55,12 +55,15 @@ public final class MapperKt {
 
     public static final <T> T toModelNullable(String str) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        if (!isJsonValid(str) || Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(str, "{}") || str.length() == 0) {
-            return null;
+        if (isJsonValid(str) && !Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str, "{}") && str.length() != 0) {
+            try {
+                Gson gson2 = getGson();
+                Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
+                return (T) gson2.fromJson(str, (Class<Object>) Object.class);
+            } catch (JsonParseException unused) {
+            }
         }
-        Gson gson2 = getGson();
-        Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
-        return (T) gson2.fromJson(str, (Class<Object>) Object.class);
+        return null;
     }
 
     public static final <T> T toModel(String str) {

@@ -54,8 +54,8 @@ public final class DrawerState {
     public DrawerState(DrawerValue drawerValue, Function1<? super DrawerValue, Boolean> function1) {
         MutableState mutableStateOf$default;
         this.confirmStateChange = function1;
-        TweenSpec access$getAnchoredDraggableDefaultAnimationSpec$p = NavigationDrawerKt.access$getAnchoredDraggableDefaultAnimationSpec$p();
-        this.anchoredDraggableMotionSpec = access$getAnchoredDraggableDefaultAnimationSpec$p;
+        TweenSpec tweenSpec = NavigationDrawerKt.AnchoredDraggableDefaultAnimationSpec;
+        this.anchoredDraggableMotionSpec = tweenSpec;
         this.anchoredDraggableState = AnchoredDraggableKt.AnchoredDraggableState(drawerValue, new Function1() {
             @Override
             public final Object invoke(Object obj) {
@@ -65,10 +65,10 @@ public final class DrawerState {
             @Override
             public final Object invoke() {
                 float moNtoPx0680j_4;
-                moNtoPx0680j_4 = DrawerState.this.requireDensity().moNtoPx0680j_4(NavigationDrawerKt.access$getDrawerVelocityThreshold$p());
+                moNtoPx0680j_4 = DrawerState.this.requireDensity().moNtoPx0680j_4(NavigationDrawerKt.DrawerVelocityThreshold);
                 return Float.valueOf(moNtoPx0680j_4);
             }
-        }, access$getAnchoredDraggableDefaultAnimationSpec$p, AnchoredDraggableDefaults.INSTANCE.getDecayAnimationSpec(), function1);
+        }, tweenSpec, AnchoredDraggableDefaults.INSTANCE.getDecayAnimationSpec(), function1);
         this.offset = new State<Float>() {
             @Override
             public Float getValue() {
@@ -107,7 +107,7 @@ public final class DrawerState {
     }
 
     static final float anchoredDraggableState$lambda$1(float f) {
-        return f * NavigationDrawerKt.access$getDrawerPositionalThreshold$p();
+        return f * NavigationDrawerKt.DrawerPositionalThreshold;
     }
 
     public final boolean isOpen() {

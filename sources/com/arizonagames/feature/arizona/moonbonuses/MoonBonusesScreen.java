@@ -24,6 +24,7 @@ import com.arizonagames.feature.arizona.moonbonuses.MoonBonusState;
 import com.arizonagames.feature.arizona.moonbonuses.MoonBonusesScreen;
 import com.arizonagames.feature.arizona.moonbonuses.databinding.MoonBonusCardBinding;
 import com.arizonagames.feature.arizona.moonbonuses.databinding.MoonBonusesScreenBinding;
+import com.google.gson.JsonParseException;
 import io.appmetrica.analytics.impl.M2;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -163,10 +164,23 @@ public final class MoonBonusesScreen extends SAMPUIElement {
 
     @Override
     public void onBackendMessageHandled(String data, int i) {
+        Object obj;
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
             long now = Companion.now();
-            this.cards = MoonBonusesMapper.INSTANCE.map((MoonBonusesStateDto) ((!MapperKt.isJsonValid(data) || Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(data, "{}") || data.length() == 0) ? null : MapperKt.getGson().fromJson(data, (Class<Object>) MoonBonusesStateDto.class)), now);
+            MoonBonusesMapper moonBonusesMapper = MoonBonusesMapper.INSTANCE;
+            if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) MoonBonusesStateDto.class);
+                } catch (JsonParseException unused) {
+                }
+                this.cards = moonBonusesMapper.map((MoonBonusesStateDto) obj, now);
+                this.pendingActivation = null;
+                render(now);
+                scheduleTick();
+            }
+            obj = null;
+            this.cards = moonBonusesMapper.map((MoonBonusesStateDto) obj, now);
             this.pendingActivation = null;
             render(now);
             scheduleTick();

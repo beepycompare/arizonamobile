@@ -1,8 +1,10 @@
 package com.miami.game.feature.settings.ui.compose;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.widget.Toast;
 import androidx.activity.compose.ManagedActivityResultLauncher;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.DisposableEffectResult;
@@ -10,6 +12,7 @@ import androidx.compose.runtime.DisposableEffectScope;
 import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.RecomposeScopeImplKt;
 import androidx.compose.runtime.SnapshotStateKt__SnapshotStateKt;
+import com.miami.game.core.settings.R;
 import com.miami.game.core.settings.mods.ModsPreferences;
 import kotlin.Metadata;
 import kotlin.Unit;
@@ -32,7 +35,7 @@ public final class ModsSettingsKt {
     */
     public static final void ModsSettings(final kotlin.jvm.functions.Function1<? super com.miami.game.feature.settings.ui.compose.ModsInstructionsActions, kotlin.Unit> r49, boolean r50, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r51, androidx.compose.runtime.Composer r52, final int r53, final int r54) {
         /*
-            Method dump skipped, instructions count: 1542
+            Method dump skipped, instructions count: 1546
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.miami.game.feature.settings.ui.compose.ModsSettingsKt.ModsSettings(kotlin.jvm.functions.Function1, boolean, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int):void");
@@ -134,16 +137,20 @@ public final class ModsSettingsKt {
         return Unit.INSTANCE;
     }
 
-    private static final void ModsSettings$selectFolder(ManagedActivityResultLauncher<Uri, Uri> managedActivityResultLauncher, MutableState<Uri> mutableState, Uri uri) {
+    private static final void ModsSettings$selectFolder(ManagedActivityResultLauncher<Uri, Uri> managedActivityResultLauncher, Context context, MutableState<Uri> mutableState, Uri uri) {
         mutableState.setValue(uri);
-        managedActivityResultLauncher.launch(uri);
+        try {
+            managedActivityResultLauncher.launch(uri);
+        } catch (ActivityNotFoundException unused) {
+            Toast.makeText(context, R.string.mods_folder_failed, 1).show();
+        }
     }
 
-    public static final void ModsSettings$showInstructions(Function1<? super ModsInstructionsActions, Unit> function1, boolean z, final ManagedActivityResultLauncher<Uri, Uri> managedActivityResultLauncher, final MutableState<Uri> mutableState, final Context context, final CoroutineScope coroutineScope, final MutableState<Boolean> mutableState2, final Uri uri) {
+    public static final void ModsSettings$showInstructions(Function1<? super ModsInstructionsActions, Unit> function1, boolean z, final ManagedActivityResultLauncher<Uri, Uri> managedActivityResultLauncher, final Context context, final MutableState<Uri> mutableState, final CoroutineScope coroutineScope, final MutableState<Boolean> mutableState2, final Uri uri) {
         function1.invoke(new ModsInstructionsActions(new Function0() {
             @Override
             public final Object invoke() {
-                return ModsSettingsKt.ModsSettings$showInstructions$lambda$18(uri, managedActivityResultLauncher, mutableState);
+                return ModsSettingsKt.ModsSettings$showInstructions$lambda$18(uri, managedActivityResultLauncher, context, mutableState);
             }
         }, z ? new Function0() {
             @Override
@@ -153,8 +160,8 @@ public final class ModsSettingsKt {
         } : null));
     }
 
-    static final Unit ModsSettings$showInstructions$lambda$18(Uri uri, ManagedActivityResultLauncher managedActivityResultLauncher, MutableState mutableState) {
-        ModsSettings$selectFolder(managedActivityResultLauncher, mutableState, uri);
+    static final Unit ModsSettings$showInstructions$lambda$18(Uri uri, ManagedActivityResultLauncher managedActivityResultLauncher, Context context, MutableState mutableState) {
+        ModsSettings$selectFolder(managedActivityResultLauncher, context, mutableState, uri);
         return Unit.INSTANCE;
     }
 
@@ -189,7 +196,7 @@ public final class ModsSettingsKt {
                 });
             } else {
                 String string = sharedPreferences.getString(ModsPreferences.SOURCE, null);
-                ModsSettings$showInstructions(function1, z, managedActivityResultLauncher, mutableState3, context, coroutineScope, mutableState, string != null ? Uri.parse(string) : null);
+                ModsSettings$showInstructions(function1, z, managedActivityResultLauncher, context, mutableState3, coroutineScope, mutableState, string != null ? Uri.parse(string) : null);
             }
         }
         return Unit.INSTANCE;

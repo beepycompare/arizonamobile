@@ -6,8 +6,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.DragEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -283,27 +281,19 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
                     mainInventoryViewHolder.params.getOnItemDropped().invoke(new DraggedItem(inventoryDragState.getItem(), mainInventoryViewHolder.getAbsoluteAdapterPosition()));
                 }
                 view.invalidate();
-                InventoryDragState inventoryDragState2 = UtilsKt.getInventoryDragState(dragEvent);
-                View sourceView = inventoryDragState2 != null ? inventoryDragState2.getSourceView() : null;
-                CardView cardView = sourceView instanceof CardView ? (CardView) sourceView : null;
-                if (cardView != null) {
-                    ViewParent parent = cardView.getParent();
-                    ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
-                    if (cardView.isAttachedToWindow() && viewGroup != null) {
-                        viewGroup.removeView(cardView);
-                    }
-                }
                 mainInventoryViewHolder.scrollHandler.removeCallbacks(mainInventoryViewHolder.scrollRunnable);
                 return true;
             case 4:
                 mainInventoryViewHolder.params.getOnDragPageEdgeChanged().invoke(0);
                 mainInventoryViewHolder.scrollHandler.removeCallbacks(mainInventoryViewHolder.scrollRunnable);
                 Intrinsics.checkNotNull(dragEvent);
-                InventoryDragState inventoryDragState3 = UtilsKt.getInventoryDragState(dragEvent);
-                if (inventoryDragState3 != null) {
-                    InventoryDragState inventoryDragState4 = inventoryDragState3.getSourceView() == view ? inventoryDragState3 : null;
-                    if (inventoryDragState4 != null) {
-                        mainInventoryViewHolder.params.getOnDragEnded().invoke(inventoryDragState4.getItem());
+                InventoryDragState inventoryDragState2 = UtilsKt.getInventoryDragState(dragEvent);
+                if (inventoryDragState2 != null) {
+                    if (inventoryDragState2.getSourceView() != view) {
+                        inventoryDragState2 = null;
+                    }
+                    if (inventoryDragState2 != null) {
+                        mainInventoryViewHolder.params.getOnDragEnded().invoke(inventoryDragState2.getItem());
                     }
                 }
                 view.invalidate();
@@ -313,11 +303,11 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
                 Intrinsics.checkNotNull(view);
                 Intrinsics.checkNotNull(dragEvent);
                 onDragPageEdgeChanged2.invoke(Integer.valueOf(mainInventoryViewHolder.getDragPageEdgeDirection(view, dragEvent)));
-                Object[] objArr = view.getBottom() + mainInventoryViewHolder.edgeHeight >= mainInventoryViewHolder.params.getRecyclerView().getBottom() - mainInventoryViewHolder.params.getRecyclerView().getTop() ? 1 : null;
-                Object[] objArr2 = view.getTop() - mainInventoryViewHolder.edgeHeight <= 0 ? 1 : null;
-                if (objArr != null) {
+                boolean z = view.getBottom() + mainInventoryViewHolder.edgeHeight >= mainInventoryViewHolder.params.getRecyclerView().getBottom() - mainInventoryViewHolder.params.getRecyclerView().getTop();
+                boolean z2 = view.getTop() - mainInventoryViewHolder.edgeHeight <= 0;
+                if (z) {
                     mainInventoryViewHolder.scrollDirection = 1;
-                } else if (objArr2 != null) {
+                } else if (z2) {
                     mainInventoryViewHolder.scrollDirection = -1;
                 } else {
                     mainInventoryViewHolder.scrollDirection = 0;

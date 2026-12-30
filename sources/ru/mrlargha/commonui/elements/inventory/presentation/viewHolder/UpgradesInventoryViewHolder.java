@@ -5,8 +5,6 @@ import android.os.CountDownTimer;
 import android.util.Log;
 import android.view.DragEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.appcompat.widget.AppCompatImageView;
@@ -321,16 +319,6 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
                     upgradesInventoryViewHolder.onItemDropped.invoke(new DraggedItem(inventoryDragState.getItem(), upgradesInventoryViewHolder.getAdapterPosition()));
                 }
                 view.invalidate();
-                InventoryDragState inventoryDragState2 = UtilsKt.getInventoryDragState(dragEvent);
-                View sourceView = inventoryDragState2 != null ? inventoryDragState2.getSourceView() : null;
-                CardView cardView = sourceView instanceof CardView ? (CardView) sourceView : null;
-                if (cardView != null) {
-                    ViewParent parent = cardView.getParent();
-                    ViewGroup viewGroup = parent instanceof ViewGroup ? (ViewGroup) parent : null;
-                    if (cardView.isAttachedToWindow() && viewGroup != null) {
-                        viewGroup.removeView(cardView);
-                    }
-                }
                 return true;
             case 4:
             case 6:

@@ -261,7 +261,10 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
 
     static final Unit tradeInventoryAdapter$lambda$0(TradeScreen tradeScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        tradeScreen.sendDataFromDrop(currentItem.getItemInfo(), tradeScreen.inventoryItemList.get(currentItem.getPosition()));
+        InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(tradeScreen.inventoryItemList, currentItem.getPosition());
+        if (inventoryItem != null) {
+            tradeScreen.sendDataFromDrop(currentItem.getItemInfo(), inventoryItem);
+        }
         return Unit.INSTANCE;
     }
 
@@ -276,7 +279,10 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
 
     static final Unit sendItemsAdapter$lambda$0(TradeScreen tradeScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        tradeScreen.sendDataFromDrop(currentItem.getItemInfo(), tradeScreen.sendItemsList.get(currentItem.getPosition()));
+        InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(tradeScreen.sendItemsList, currentItem.getPosition());
+        if (inventoryItem != null) {
+            tradeScreen.sendDataFromDrop(currentItem.getItemInfo(), inventoryItem);
+        }
         return Unit.INSTANCE;
     }
 

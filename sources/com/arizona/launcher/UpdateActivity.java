@@ -423,20 +423,26 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         Intent intent = new Intent(this, UpdateService.class);
         intent.setAction(UpdateService.ACTION_START_FOREGROUND_SERVICE);
         try {
-            if (Build.VERSION.SDK_INT >= 26) {
-                startForegroundService(intent);
-                return true;
-            }
             startService(intent);
             return true;
-        } catch (RuntimeException e) {
-            if (Build.VERSION.SDK_INT >= 31 && (e instanceof ForegroundServiceStartNotAllowedException)) {
-                RuntimeException runtimeException = e;
-                Log.w(this.tag, "Foreground update service start was denied", runtimeException);
-                FirebaseCrashlytics.getInstance().recordException(runtimeException);
-                return false;
+        } catch (IllegalStateException e) {
+            Log.w(this.tag, "Plain start of the update service was denied", e);
+            try {
+                if (Build.VERSION.SDK_INT >= 26) {
+                    startForegroundService(intent);
+                } else {
+                    startService(intent);
+                }
+                return true;
+            } catch (RuntimeException e2) {
+                if (Build.VERSION.SDK_INT >= 31 && (e2 instanceof ForegroundServiceStartNotAllowedException)) {
+                    RuntimeException runtimeException = e2;
+                    Log.w(this.tag, "Foreground update service start was denied", runtimeException);
+                    FirebaseCrashlytics.getInstance().recordException(runtimeException);
+                    return false;
+                }
+                throw e2;
             }
-            throw e;
         }
     }
 
@@ -680,6 +686,9 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                             return;
                         } else if (serializable2 == UpdateService.Errno.StorageUnavailable) {
                             updateActivity.showLauncherApkStorageDialog(R.string.launcher_apk_storage_unavailable_title, R.string.launcher_apk_storage_unavailable_description);
+                            return;
+                        } else if (serializable2 == UpdateService.Errno.ForegroundServiceUnavailable) {
+                            updateActivity.showForegroundServiceUnavailableDialog(true);
                             return;
                         } else {
                             updateActivity.onLauncherApkDownloadSucceeded();
@@ -964,8 +973,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
         if (!updateActivity.startUpdateService() || !updateActivity.bindUpdateService()) {
             updateActivity.showForegroundServiceUnavailableDialog(z);
         } else if (z) {
-            updateActivity.mIsStartingUpdate = false;
-            updateActivity.requestUpdateGameData();
+            if (updateActivity.mUpdateMode == UpdateMode.LauncherUpdate) {
+                updateActivity.startDownloadLauncherUpdate();
+            } else {
+                updateActivity.mIsStartingUpdate = false;
+                updateActivity.requestUpdateGameData();
+            }
         }
         return Unit.INSTANCE;
     }
@@ -1128,14 +1141,22 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     }
 
     public final boolean isOnline() {
-        Network activeNetwork;
         NetworkCapabilities networkCapabilities;
         Object systemService = getSystemService("connectivity");
         ConnectivityManager connectivityManager = systemService instanceof ConnectivityManager ? (ConnectivityManager) systemService : null;
-        if (connectivityManager == null || (activeNetwork = connectivityManager.getActiveNetwork()) == null || (networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork)) == null) {
+        if (connectivityManager == null) {
             return false;
         }
-        return networkCapabilities.hasCapability(12);
+        try {
+            Network activeNetwork = connectivityManager.getActiveNetwork();
+            if (activeNetwork == null || (networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork)) == null) {
+                return false;
+            }
+            return networkCapabilities.hasCapability(12);
+        } catch (SecurityException e) {
+            Log.w(this.tag, "Unable to read network state", e);
+            return true;
+        }
     }
 
     public final void setUpdateServiceAsBackground() {
@@ -1222,12 +1243,12 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
                 try {
                     Result.Companion companion = Result.Companion;
                     UpdateActivity updateActivity = this;
-                    obj = Result.m9987constructorimpl(LauncherApkUiPhase.valueOf(string));
+                    obj = Result.mNconstructorimpl(LauncherApkUiPhase.valueOf(string));
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    obj = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                    obj = Result.mNconstructorimpl(ResultKt.createFailure(th));
                 }
-                r2 = (LauncherApkUiPhase) (Result.m9993isFailureimpl(obj) ? null : obj);
+                r2 = (LauncherApkUiPhase) (Result.mNisFailureimpl(obj) ? null : obj);
             }
             if (r2 == LauncherApkUiPhase.Ready || r2 == LauncherApkUiPhase.Installing || r2 == LauncherApkUiPhase.AwaitingUnknownSources || r2 == LauncherApkUiPhase.Invalid) {
                 this.launcherReadyFileName = bundle.getString(STATE_LAUNCHER_APK_NAME);
@@ -1611,7 +1632,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     }
 
     private final PersistedLauncherApkInspection inspectPersistedLauncherApk(File file, boolean z) {
-        Integer m9987constructorimpl;
+        Integer mNconstructorimpl;
         PackageInfo installedPackageInfo;
         if (file == null || !file.isFile()) {
             return PersistedLauncherApkInspection.MissingOrChanged;
@@ -1632,15 +1653,15 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             FileInputStream fileInputStream = new FileInputStream(file);
             int read = fileInputStream.read(bArr);
             CloseableKt.closeFinally(fileInputStream, null);
-            m9987constructorimpl = Result.m9987constructorimpl(Integer.valueOf(read));
+            mNconstructorimpl = Result.mNconstructorimpl(Integer.valueOf(read));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
-            m9987constructorimpl = -1;
+        if (Result.mNisFailureimpl(mNconstructorimpl)) {
+            mNconstructorimpl = -1;
         }
-        int intValue = ((Number) m9987constructorimpl).intValue();
+        int intValue = ((Number) mNconstructorimpl).intValue();
         byte[] bArr2 = APK_ZIP_MAGIC;
         if (intValue != bArr2.length || !Arrays.equals(bArr, bArr2)) {
             return PersistedLauncherApkInspection.MissingOrChanged;
@@ -1688,7 +1709,7 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
     }
 
     private final PackageInfo installedPackageInfo() {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         PackageInfo packageInfo;
         try {
             Result.Companion companion = Result.Companion;
@@ -1698,14 +1719,14 @@ public final class UpdateActivity extends Hilt_UpdateActivity {
             } else {
                 packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
             }
-            m9987constructorimpl = Result.m9987constructorimpl(packageInfo);
+            mNconstructorimpl = Result.mNconstructorimpl(packageInfo);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9993isFailureimpl(m9987constructorimpl)) {
-            m9987constructorimpl = null;
+        if (Result.mNisFailureimpl(mNconstructorimpl)) {
+            mNconstructorimpl = null;
         }
-        return (PackageInfo) m9987constructorimpl;
+        return (PackageInfo) mNconstructorimpl;
     }
 }

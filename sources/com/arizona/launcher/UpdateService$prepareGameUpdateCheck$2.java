@@ -14,7 +14,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 @Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.UpdateService$prepareGameUpdateCheck$2", f = "UpdateService.kt", i = {1, 2, 2}, l = {637, 647, 657}, m = "invokeSuspend", n = {"baseAudit", "baseAudit", "viceAudit"}, nl = {634, 653, 699}, s = {"L$0", "L$0", "L$1"}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.UpdateService$prepareGameUpdateCheck$2", f = "UpdateService.kt", i = {1, 2, 2}, l = {661, 671, 681}, m = "invokeSuspend", n = {"baseAudit", "baseAudit", "viceAudit"}, nl = {658, 677, 723}, s = {"L$0", "L$0", "L$1"}, v = 2)
 final class UpdateService$prepareGameUpdateCheck$2 extends SuspendLambda implements Function1<Continuation<? super ArchiveUpdateCheckDecision>, Object> {
     final boolean $generationIncomplete;
     final UpdateOperationKind $kind;

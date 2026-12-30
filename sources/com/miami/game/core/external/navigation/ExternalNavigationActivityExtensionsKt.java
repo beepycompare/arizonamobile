@@ -56,6 +56,9 @@ public final class ExternalNavigationActivityExtensionsKt {
         } catch (SecurityException e2) {
             Timber.Forest.e(new OpenBrowserNonFatalException("Permission denied opening uri [" + uri + "], newTask: [" + z + "]", e2));
             return false;
+        } catch (RuntimeException e3) {
+            Timber.Forest.e(new OpenBrowserNonFatalException("System error opening uri [" + uri + "], newTask: [" + z + "]", e3));
+            return false;
         }
     }
 

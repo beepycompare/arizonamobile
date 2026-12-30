@@ -6,7 +6,6 @@ import android.graphics.Color;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -53,13 +52,11 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.elements.donate.presentation.adapters.DonateAuctionLotsAdapter;
-import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 @Metadata(d1 = {"\u0000Ë\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010#\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004*\u00010\u0018\u0000 t2\u00020\u0001:\u0003rstB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u00104\u001a\u0002052\u0006\u00106\u001a\u00020\"H\u0016J\u0010\u00107\u001a\u0002052\u0006\u00108\u001a\u000209H\u0016J\u0018\u0010:\u001a\u0002052\u0006\u0010;\u001a\u00020\u00142\u0006\u0010<\u001a\u00020\u0005H\u0016J\u0010\u0010=\u001a\u0002052\u0006\u0010;\u001a\u00020\u0014H\u0002J\b\u0010>\u001a\u000205H\u0002J\b\u0010?\u001a\u000205H\u0002J\u0010\u0010@\u001a\u0002052\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J\u0010\u0010A\u001a\u0002052\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J\u0010\u0010B\u001a\u0002052\u0006\u0010C\u001a\u00020%H\u0002J \u0010D\u001a\u0002052\u0006\u0010E\u001a\u00020F2\u0006\u0010G\u001a\u00020\u001e2\u0006\u0010H\u001a\u00020\u0005H\u0002J\b\u0010I\u001a\u00020\"H\u0002J\b\u0010J\u001a\u000205H\u0002J\b\u0010K\u001a\u000205H\u0002J\b\u0010L\u001a\u000205H\u0002J\u0010\u0010M\u001a\u0002052\u0006\u0010N\u001a\u00020\u001bH\u0002J\u0010\u0010O\u001a\u0002052\u0006\u0010N\u001a\u00020\u001bH\u0002J\u0010\u0010P\u001a\u0002052\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J\u0010\u0010Q\u001a\u0002052\u0006\u0010R\u001a\u00020SH\u0002J \u0010T\u001a\u0002052\u0006\u0010U\u001a\u00020V2\u0006\u0010W\u001a\u00020%2\u0006\u0010X\u001a\u00020\u0005H\u0002J \u0010Y\u001a\u0002052\u0006\u0010E\u001a\u00020F2\u0006\u0010Z\u001a\u00020\u00052\u0006\u0010G\u001a\u00020\u001eH\u0002J\u0010\u0010[\u001a\u0002052\u0006\u0010N\u001a\u00020\u001bH\u0002J\u0010\u0010\\\u001a\u0002052\u0006\u0010N\u001a\u00020\u001bH\u0002J\b\u0010]\u001a\u000205H\u0002J\b\u0010^\u001a\u000205H\u0002J\b\u0010_\u001a\u000205H\u0002J\b\u0010`\u001a\u00020\"H\u0002J\b\u00102\u001a\u000205H\u0002J\u0010\u0010a\u001a\u0002052\u0006\u0010b\u001a\u00020cH\u0002J\b\u0010d\u001a\u000205H\u0002J\b\u0010e\u001a\u000205H\u0002J\b\u0010f\u001a\u000205H\u0002J\b\u0010g\u001a\u000205H\u0002J\b\u0010h\u001a\u00020%H\u0002J)\u0010i\u001a\u00020\u00142\u0006\u0010j\u001a\u00020\u00052\u0012\u0010k\u001a\n\u0012\u0006\b\u0001\u0012\u00020m0l\"\u00020mH\u0002¢\u0006\u0002\u0010nJ#\u0010o\u001a\u0004\u0018\u00010\u0014*\u00020\u00142\u0012\u0010p\u001a\u000e\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00140qH\u0082\bR\u0016\u0010\b\u001a\n \n*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0016\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010#\u001a\b\u0012\u0004\u0012\u00020%0$X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010&\u001a\b\u0012\u0004\u0012\u00020%0$X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010)\u001a\u00020*8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b-\u0010.\u001a\u0004\b+\u0010,R\u0010\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0004\n\u0002\u00101R\u000e\u00102\u001a\u000203X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006u"}, d2 = {"Lcom/arizonagames/feature/arizona/newyearmail/NewYearMailScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lcom/arizonagames/feature/arizona/newyearmail/databinding/NewYearMailScreenBinding;", "letter", "Lcom/arizonagames/feature/arizona/newyearmail/databinding/NewYearMailLetterPageBinding;", "empty", "Lcom/arizonagames/feature/arizona/newyearmail/databinding/NewYearMailEmptyPageBinding;", "handler", "Landroid/os/Handler;", "uiSession", "", "revision", "closedSession", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/arizonagames/feature/arizona/newyearmail/MailState;", "cards", "", "Lcom/arizonagames/feature/arizona/newyearmail/MailCard;", "visibleCards", "filter", "Lcom/arizonagames/feature/arizona/newyearmail/MailFilter;", "selectedKey", "selectedIndex", "actionsLocked", "", "seenIds", "", "", "keepInNew", "adapter", "Lcom/arizonagames/feature/arizona/newyearmail/ui/MailCardAdapter;", "letterBook", "Lcom/arizonagames/feature/arizona/newyearmail/MailLetterBook;", "getLetterBook", "()Lcom/arizonagames/feature/arizona/newyearmail/MailLetterBook;", "letterBook$delegate", "Lkotlin/Lazy;", "ticker", "com/arizonagames/feature/arizona/newyearmail/NewYearMailScreen$ticker$1", "Lcom/arizonagames/feature/arizona/newyearmail/NewYearMailScreen$ticker$1;", "unlockActions", "Ljava/lang/Runnable;", "setVisibility", "", "visible", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "onBackendMessageHandled", "data", "subId", "onState", "rebuildCards", "render", "renderHeader", "renderStorage", "renderFilters", "nowMs", "bindTab", "tab", "Lcom/arizonagames/feature/arizona/newyearmail/databinding/NewYearMailFilterTabBinding;", "tabFilter", "count", "renderList", "updateListFade", "scrollToSelected", "renderTakeAll", "renderLetter", "card", "renderLetterTimer", "renderEmpty", "renderCountdown", "delivery", "Lcom/arizonagames/feature/arizona/newyearmail/MailDelivery;", "bindTile", "tile", "Lcom/arizonagames/feature/arizona/newyearmail/databinding/NewYearMailTimerTileBinding;", "value", "plural", "setupTab", Constants.ScionAnalytics.PARAM_LABEL, "select", "markSeen", "takeSelected", "takeAll", "remind", "lockActions", "send", "action", "Lcom/arizonagames/feature/arizona/newyearmail/NewYearMailAction;", "startTicker", "stopTicker", DonateAuctionLotsAdapter.PAYLOAD_TICK, "clearOnClose", "now", TypedValues.Custom.S_STRING, "res", "args", "", "", "(I[Ljava/lang/Object;)Ljava/lang/String;", "ifNotBlank", "block", "Lkotlin/Function1;", "LetterPalette", "Spawner", "Companion", "new-year-mail"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class NewYearMailScreen extends SAMPUIElement {
@@ -999,48 +996,15 @@ public final class NewYearMailScreen extends SAMPUIElement {
         }
     }
 
-    private final void onState(String str) {
-        Integer version;
-        NewYearMailStateDto newYearMailStateDto = (NewYearMailStateDto) ((!MapperKt.isJsonValid(str) || Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(str, "{}") || str.length() == 0) ? null : MapperKt.getGson().fromJson(str, (Class<Object>) NewYearMailStateDto.class));
-        if (newYearMailStateDto == null) {
-            return;
-        }
-        if (newYearMailStateDto.getVersion() != null && ((version = newYearMailStateDto.getVersion()) == null || version.intValue() != 1)) {
-            Log.w(TAG, "Unsupported state version=" + newYearMailStateDto.getVersion());
-            return;
-        }
-        String uiSession = newYearMailStateDto.getUiSession();
-        if (uiSession == null || Intrinsics.areEqual(uiSession, this.closedSession)) {
-            return;
-        }
-        if (!Intrinsics.areEqual(uiSession, this.uiSession)) {
-            this.uiSession = uiSession;
-            this.revision = -1;
-            this.filter = MailFilter.ALL;
-            this.selectedKey = null;
-            this.selectedIndex = 0;
-            this.seenIds.clear();
-            this.keepInNew.clear();
-        }
-        Integer revision = newYearMailStateDto.getRevision();
-        int intValue = revision != null ? revision.intValue() : 0;
-        if (intValue <= this.revision) {
-            return;
-        }
-        this.revision = intValue;
-        MailState map = MailMapper.INSTANCE.map(newYearMailStateDto, now(), getLetterBook());
-        List<MailLetter> letters = map.getLetters();
-        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(letters, 10));
-        for (MailLetter mailLetter : letters) {
-            if (this.seenIds.contains(Long.valueOf(mailLetter.getId()))) {
-                mailLetter = MailLetter.copy$default(mailLetter, 0L, null, 0, null, null, 0L, null, false, 127, null);
-            }
-            arrayList.add(mailLetter);
-        }
-        this.state = MailState.copy$default(map, arrayList, 0, 0, null, null, 30, null);
-        unlockActions();
-        rebuildCards();
-        render();
-        startTicker();
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    private final void onState(java.lang.String r21) {
+        /*
+            Method dump skipped, instructions count: 283
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.arizona.newyearmail.NewYearMailScreen.onState(java.lang.String):void");
     }
 }

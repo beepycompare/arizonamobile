@@ -22,7 +22,7 @@ import ru.mrlargha.commonui.utils.InventoryIconRequest;
 import ru.mrlargha.commonui.utils.ItemTypes;
 import ru.mrlargha.commonui.utils.UtilsKt;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$bind$1$4", f = "MainInventoryViewHolder.kt", i = {0}, l = {166}, m = "invokeSuspend", n = {"$this$launch"}, nl = {169}, s = {"L$0"}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$bind$1$4", f = "MainInventoryViewHolder.kt", i = {0}, l = {158}, m = "invokeSuspend", n = {"$this$launch"}, nl = {161}, s = {"L$0"}, v = 2)
 final class MainInventoryViewHolder$bind$1$4 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final InventoryIconRequest $iconRequest;
     final InventoryItem $itemVal;

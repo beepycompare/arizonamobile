@@ -17,7 +17,7 @@ import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.feature.event.databinding.EventEventsItemBinding;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.event.EventScreen$setEvent$1$10$1", f = "EventScreen.kt", i = {}, l = {517}, m = "invokeSuspend", n = {}, nl = {520}, s = {}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.event.EventScreen$setEvent$1$10$1", f = "EventScreen.kt", i = {}, l = {520}, m = "invokeSuspend", n = {}, nl = {523}, s = {}, v = 2)
 final class EventScreen$setEvent$1$10$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final String $it;
     final EventEventsItemBinding $this_apply;

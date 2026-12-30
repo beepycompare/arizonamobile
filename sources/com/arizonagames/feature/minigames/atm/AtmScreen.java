@@ -21,6 +21,7 @@ import com.arizonagames.feature.minigames.atm.databinding.AtmScreenChickenBindin
 import com.arizonagames.feature.minigames.atm.databinding.AtmScreenEvidenceBinding;
 import com.arizonagames.feature.minigames.atm.databinding.AtmScreenLampsBinding;
 import com.arizonagames.feature.minigames.atm.databinding.AtmScreenSealsBinding;
+import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -1357,7 +1358,14 @@ public final class AtmScreen extends SAMPUIElement {
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
-            setData((AtmData) ((!MapperKt.isJsonValid(data) || Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(data, "{}") || data.length() == 0) ? null : MapperKt.getGson().fromJson(data, (Class<Object>) AtmData.class)));
+            Object obj = null;
+            if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) AtmData.class);
+                } catch (JsonParseException unused) {
+                }
+            }
+            setData((AtmData) obj);
         }
     }
 }

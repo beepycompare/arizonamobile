@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.Toast;
 import com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsAction;
 import com.arizonagames.feature.arizona.newyeargifts.databinding.NewYearGiftsMainPageBinding;
 import com.arizonagames.feature.arizona.newyeargifts.databinding.NewYearGiftsOpenPageBinding;
@@ -28,11 +27,9 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import kotlinx.metadata.internal.metadata.jvm.deserialization.JvmProtoBufUtil;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
-import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 @Metadata(d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u0000 R2\u00020\u0001:\u0002QRB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020\u0012H\u0016J\u0018\u0010&\u001a\u00020$2\u0006\u0010'\u001a\u00020\u000e2\u0006\u0010(\u001a\u00020\u0005H\u0016J\u0010\u0010)\u001a\u00020$2\u0006\u0010'\u001a\u00020\u000eH\u0002J\b\u0010*\u001a\u00020$H\u0002J \u0010+\u001a\u00020$2\u0006\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020\u00122\u0006\u0010/\u001a\u00020\u0012H\u0002J \u00100\u001a\u00020$2\u0006\u00101\u001a\u0002022\u0006\u0010.\u001a\u00020\u00122\u0006\u0010/\u001a\u00020\u0012H\u0002J\u0018\u00103\u001a\u00020$2\u0006\u00104\u001a\u0002052\u0006\u00106\u001a\u00020\u0005H\u0002J\b\u00107\u001a\u00020$H\u0002J\u0018\u00108\u001a\u00020$2\u0006\u00109\u001a\u00020\u00122\u0006\u0010/\u001a\u00020\u0012H\u0002J\u0010\u0010:\u001a\u00020$2\u0006\u0010;\u001a\u00020\u0005H\u0002J\u0010\u0010<\u001a\u00020$2\u0006\u0010=\u001a\u00020\u0005H\u0002J\b\u0010>\u001a\u00020$H\u0002J\u0010\u0010?\u001a\u00020$2\u0006\u00101\u001a\u000202H\u0002J\b\u0010@\u001a\u00020$H\u0002J\u0010\u0010A\u001a\u00020$2\u0006\u0010;\u001a\u00020\u0005H\u0002J\b\u0010B\u001a\u00020$H\u0002J\u0010\u0010C\u001a\u00020$2\u0006\u0010D\u001a\u00020EH\u0002J\u0010\u0010F\u001a\u00020$2\u0006\u0010G\u001a\u00020HH\u0002J\u0014\u0010I\u001a\u0004\u0018\u00010J2\b\u0010K\u001a\u0004\u0018\u00010\u0016H\u0002J\b\u0010L\u001a\u00020$H\u0002J\b\u0010M\u001a\u00020$H\u0002J\b\u0010N\u001a\u00020$H\u0002J\b\u0010O\u001a\u00020$H\u0002J\b\u0010P\u001a\u00020$H\u0002R\u0016\u0010\b\u001a\n \n*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006S"}, d2 = {"Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lcom/arizonagames/feature/arizona/newyeargifts/databinding/NewYearGiftsScreenBinding;", "uiSession", "", "revision", "closedSession", "isCloseRequested", "", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsStateDto;", "reloadedDictionaryRef", "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsDictionaryRefDto;", "isDictionaryFailed", "openRequestCounter", "isClaimPending", "isOpenAllActive", "isStatsOpen", "isDetailsPending", "mainPage", "Lcom/arizonagames/feature/arizona/newyeargifts/pages/NewYearGiftsMainPage;", "openPage", "Lcom/arizonagames/feature/arizona/newyeargifts/pages/NewYearGiftsOpenPage;", "statsDialog", "Lcom/arizonagames/feature/arizona/newyeargifts/pages/NewYearGiftsStatsDialog;", "setVisibility", "", "visible", "onBackendMessageHandled", "data", "subId", "onState", "render", "showMain", JvmProtoBufUtil.DEFAULT_MODULE_NAME, "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsMainState;", "canOpenStatistics", "busy", "showOpening", "opening", "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsOpenState;", "showStats", "summary", "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsStatsSummary;", "serverSelectedKind", "hideStats", "setStatisticsButton", "available", "openGift", "giftKind", "claim", "slot", "startOpenAll", "continueOpenAll", "stopOpenAll", "requestDetails", "closeScreen", "requestPrizeDescription", "prize", "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftPrize;", "send", "action", "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsAction;", "resolveDictionary", "Lcom/arizonagames/feature/arizona/newyeargifts/NewYearGiftsDictionary;", "ref", "loadDictionary", "showLoading", "refreshItems", "pauseOnHide", "clearOnClose", "Spawner", "Companion", "new-year-gifts"}, k = 1, mv = {2, 4, 0}, xi = 48)
@@ -577,50 +574,127 @@ public final class NewYearGiftsScreen extends SAMPUIElement {
         }
     }
 
-    private final void onState(String str) {
-        String message;
-        NewYearGiftsStateDto newYearGiftsStateDto = (NewYearGiftsStateDto) ((!MapperKt.isJsonValid(str) || Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) || Intrinsics.areEqual(str, "{}") || str.length() == 0) ? null : MapperKt.getGson().fromJson(str, (Class<Object>) NewYearGiftsStateDto.class));
-        if (newYearGiftsStateDto == null) {
-            return;
-        }
-        Integer version = newYearGiftsStateDto.getVersion();
-        if (version == null || version.intValue() != 1) {
-            Log.w(TAG, "Unsupported state version=" + newYearGiftsStateDto.getVersion());
-            return;
-        }
-        String uiSession = newYearGiftsStateDto.getUiSession();
-        if (uiSession == null || Intrinsics.areEqual(uiSession, this.closedSession)) {
-            return;
-        }
-        if (!Intrinsics.areEqual(uiSession, this.uiSession)) {
-            this.uiSession = uiSession;
-            this.revision = -1;
-            this.isCloseRequested = false;
-            this.isClaimPending = false;
-            stopOpenAll();
-            this.isStatsOpen = false;
-            this.isDetailsPending = false;
-            this.statsDialog.reset();
-        }
-        Integer revision = newYearGiftsStateDto.getRevision();
-        int intValue = revision != null ? revision.intValue() : 0;
-        if (intValue <= this.revision) {
-            return;
-        }
-        this.revision = intValue;
-        this.state = newYearGiftsStateDto;
-        this.isClaimPending = false;
-        if (newYearGiftsStateDto.getError() != null || NewYearGiftsPage.Companion.of(newYearGiftsStateDto.getPage()) == NewYearGiftsPage.STATISTICS_DETAILS) {
-            this.isDetailsPending = false;
-        }
-        NewYearGiftsErrorDto error = newYearGiftsStateDto.getError();
-        if (error != null && (message = error.getMessage()) != null) {
-            String str2 = StringsKt.isBlank(message) ? null : message;
-            if (str2 != null) {
-                stopOpenAll();
-                Toast.makeText(getTargetActivity(), str2, 1).show();
-            }
-        }
-        render();
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    private final void onState(java.lang.String r6) {
+        /*
+            r5 = this;
+            boolean r0 = ru.mrlargha.commonui.utils.MapperKt.isJsonValid(r6)
+            r1 = 0
+            if (r0 == 0) goto L2c
+            java.lang.String r0 = "null"
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r6, r0)
+            if (r0 != 0) goto L2c
+            java.lang.String r0 = "{}"
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r6, r0)
+            if (r0 != 0) goto L2c
+            r0 = r6
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            int r0 = r0.length()
+            if (r0 != 0) goto L21
+            goto L2c
+        L21:
+            com.google.gson.Gson r0 = ru.mrlargha.commonui.utils.MapperKt.getGson()     // Catch: com.google.gson.JsonParseException -> L2c
+            java.lang.Class<com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsStateDto> r2 = com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsStateDto.class
+            java.lang.Object r6 = r0.fromJson(r6, r2)     // Catch: com.google.gson.JsonParseException -> L2c
+            goto L2d
+        L2c:
+            r6 = r1
+        L2d:
+            com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsStateDto r6 = (com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsStateDto) r6
+            if (r6 != 0) goto L32
+            goto L97
+        L32:
+            java.lang.Integer r0 = r6.getVersion()
+            if (r0 != 0) goto L39
+            goto L40
+        L39:
+            int r0 = r0.intValue()
+            r2 = 1
+            if (r0 == r2) goto L59
+        L40:
+            java.lang.Integer r5 = r6.getVersion()
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder
+            java.lang.String r0 = "Unsupported state version="
+            r6.<init>(r0)
+            java.lang.StringBuilder r5 = r6.append(r5)
+            java.lang.String r5 = r5.toString()
+            java.lang.String r6 = "NewYearGifts"
+            android.util.Log.w(r6, r5)
+            return
+        L59:
+            java.lang.String r0 = r6.getUiSession()
+            if (r0 != 0) goto L60
+            goto L97
+        L60:
+            java.lang.String r3 = r5.closedSession
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r3)
+            if (r3 == 0) goto L69
+            goto L97
+        L69:
+            java.lang.String r3 = r5.uiSession
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r3)
+            r4 = 0
+            if (r3 != 0) goto L87
+            r5.uiSession = r0
+            r0 = -1
+            r5.revision = r0
+            r5.isCloseRequested = r4
+            r5.isClaimPending = r4
+            r5.stopOpenAll()
+            r5.isStatsOpen = r4
+            r5.isDetailsPending = r4
+            com.arizonagames.feature.arizona.newyeargifts.pages.NewYearGiftsStatsDialog r0 = r5.statsDialog
+            r0.reset()
+        L87:
+            java.lang.Integer r0 = r6.getRevision()
+            if (r0 == 0) goto L92
+            int r0 = r0.intValue()
+            goto L93
+        L92:
+            r0 = r4
+        L93:
+            int r3 = r5.revision
+            if (r0 > r3) goto L98
+        L97:
+            return
+        L98:
+            r5.revision = r0
+            r5.state = r6
+            r5.isClaimPending = r4
+            com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsErrorDto r0 = r6.getError()
+            if (r0 != 0) goto Lb2
+            com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsPage$Companion r0 = com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsPage.Companion
+            java.lang.String r3 = r6.getPage()
+            com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsPage r0 = r0.of(r3)
+            com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsPage r3 = com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsPage.STATISTICS_DETAILS
+            if (r0 != r3) goto Lb4
+        Lb2:
+            r5.isDetailsPending = r4
+        Lb4:
+            com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsErrorDto r6 = r6.getError()
+            if (r6 == 0) goto Lde
+            java.lang.String r6 = r6.getMessage()
+            if (r6 == 0) goto Lde
+            r0 = r6
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            boolean r0 = kotlin.text.StringsKt.isBlank(r0)
+            if (r0 != 0) goto Lca
+            r1 = r6
+        Lca:
+            if (r1 == 0) goto Lde
+            r5.stopOpenAll()
+            android.app.Activity r6 = r5.getTargetActivity()
+            android.content.Context r6 = (android.content.Context) r6
+            java.lang.CharSequence r1 = (java.lang.CharSequence) r1
+            android.widget.Toast r6 = android.widget.Toast.makeText(r6, r1, r2)
+            r6.show()
+        Lde:
+            r5.render()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizonagames.feature.arizona.newyeargifts.NewYearGiftsScreen.onState(java.lang.String):void");
     }
 }

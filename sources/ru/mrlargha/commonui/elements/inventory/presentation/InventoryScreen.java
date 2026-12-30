@@ -9,7 +9,6 @@ import android.view.DragEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -576,7 +575,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
 
     static final Unit subInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getSubCaseArmorSkinList().get(currentItem.getPosition()));
+        InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.getSubCaseArmorSkinList(), currentItem.getPosition());
+        if (inventoryItem != null) {
+            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryItem);
+        }
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
@@ -602,7 +604,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
 
     static final Unit accessoriesInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getSubAccessoriesList().get(currentItem.getPosition()));
+        InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.getSubAccessoriesList(), currentItem.getPosition());
+        if (inventoryItem != null) {
+            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryItem);
+        }
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
@@ -628,7 +633,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
 
     static final Unit upgradesInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getSubUpgradesList().get(currentItem.getPosition()));
+        InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.getSubUpgradesList(), currentItem.getPosition());
+        if (inventoryItem != null) {
+            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryItem);
+        }
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
@@ -654,7 +662,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
 
     static final Unit walletInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getWalletInventoryList().get(currentItem.getPosition()));
+        InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.getWalletInventoryList(), currentItem.getPosition());
+        if (inventoryItem != null) {
+            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryItem);
+        }
         return Unit.INSTANCE;
     }
 
@@ -674,7 +685,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         GuardInfo guardInfo = (GuardInfo) CollectionsKt.getOrNull(inventoryScreen.guardInfoList, inventoryScreen.guardNumber);
         if (guardInfo != null) {
-            inventoryScreen.sendGuardData(currentItem.getItemInfo(), guardInfo.getAccessoriesList().get(currentItem.getPosition()));
+            InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(guardInfo.getAccessoriesList(), currentItem.getPosition());
+            if (inventoryItem != null) {
+                inventoryScreen.sendGuardData(currentItem.getItemInfo(), inventoryItem);
+            }
             inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         }
         return Unit.INSTANCE;
@@ -698,7 +712,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         if (guardInfo != null) {
             Log.d("TAG_SEND", "GUARD " + guardInfo.getInventoryList());
             Log.i("TAG_SEND", "GUARD " + guardInfo.getInventoryList());
-            inventoryScreen.sendGuardData(currentItem.getItemInfo(), guardInfo.getInventoryList().get(currentItem.getPosition()));
+            InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(guardInfo.getInventoryList(), currentItem.getPosition());
+            if (inventoryItem != null) {
+                inventoryScreen.sendGuardData(currentItem.getItemInfo(), inventoryItem);
+            }
             inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         }
         return Unit.INSTANCE;
@@ -718,7 +735,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
 
     static final Unit vehicleAccessoriesAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.vehicleSubList.get(currentItem.getPosition()));
+        InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.vehicleSubList, currentItem.getPosition());
+        if (inventoryItem != null) {
+            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryItem);
+        }
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
@@ -736,9 +756,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
     }
 
     static final Unit vehicleTechAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+        InventoryItem inventoryItem;
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        if (currentItem.getPosition() < 10) {
-            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.vehicleTechnicalList.get(currentItem.getPosition()));
+        if (currentItem.getPosition() < 10 && (inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.vehicleTechnicalList, currentItem.getPosition())) != null) {
+            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryItem);
         }
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
@@ -757,9 +778,10 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
     }
 
     static final Unit vehicleVisualAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+        InventoryItem inventoryItem;
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
-        if (currentItem.getPosition() < 10) {
-            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.vehicleVisualList.get(currentItem.getPosition()));
+        if (currentItem.getPosition() < 10 && (inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.vehicleVisualList, currentItem.getPosition())) != null) {
+            inventoryScreen.sendData(currentItem.getItemInfo(), inventoryItem);
         }
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
@@ -825,13 +847,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
             GuardInfo guardInfo = (GuardInfo) CollectionsKt.getOrNull(inventoryScreen.guardInfoList, inventoryScreen.guardNumber);
             inventoryScreen.sendRequestTo(StringKt.toStringJson(new GuardItemRequest(changeFromSlot, (guardInfo == null || (id = guardInfo.getId()) == null) ? -1 : id.intValue())), 5);
             view.invalidate();
-            View sourceView = inventoryDragState.getSourceView();
-            ConstraintLayout constraintLayout = sourceView instanceof ConstraintLayout ? (ConstraintLayout) sourceView : null;
-            ViewParent parent = constraintLayout != null ? constraintLayout.getParent() : null;
-            ViewGroup viewGroup = parent instanceof ViewGroup ? parent : null;
-            if (viewGroup != null) {
-                viewGroup.removeView(constraintLayout);
-            }
             return true;
         }
     }

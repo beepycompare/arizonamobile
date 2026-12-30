@@ -62,12 +62,12 @@ final class ModsSettingsKt$ModsSettings$2$1 extends SuspendLambda implements Fun
                 Function1<ModsInstructionsActions, Unit> function1 = this.$onShowModsInstructions;
                 boolean z = this.$debugModeAvailable;
                 ManagedActivityResultLauncher<Uri, Uri> managedActivityResultLauncher = this.$picker;
-                MutableState<Uri> mutableState = this.$pickerInitialUri$delegate;
                 Context context = this.$context;
+                MutableState<Uri> mutableState = this.$pickerInitialUri$delegate;
                 CoroutineScope coroutineScope = this.$scope;
                 MutableState<Boolean> mutableState2 = this.$busy$delegate;
                 ModsSettings$lambda$12 = ModsSettingsKt.ModsSettings$lambda$12(mutableState);
-                ModsSettingsKt.ModsSettings$showInstructions(function1, z, managedActivityResultLauncher, mutableState, context, coroutineScope, mutableState2, ModsSettings$lambda$12);
+                ModsSettingsKt.ModsSettings$showInstructions(function1, z, managedActivityResultLauncher, context, mutableState, coroutineScope, mutableState2, ModsSettings$lambda$12);
             }
             return Unit.INSTANCE;
         }

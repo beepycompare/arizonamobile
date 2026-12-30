@@ -19,6 +19,7 @@ import com.arizonagames.feature.minigames.cupgame.model.CupRound;
 import com.arizonagames.feature.minigames.cupgame.ui.CupTableView;
 import com.google.firebase.messaging.Constants;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
+import com.google.gson.JsonParseException;
 import java.util.Iterator;
 import java.util.Set;
 import kotlin.Function;
@@ -205,13 +206,19 @@ public final class CupGameScreen extends SAMPUIElement {
         if (i == 0) {
             CupRound.Companion companion = CupRound.Companion;
             if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
-                obj = MapperKt.getGson().fromJson(data, (Class<Object>) CupRoundDto.class);
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) CupRoundDto.class);
+                } catch (JsonParseException unused) {
+                }
             }
             onRound(companion.from((CupRoundDto) obj));
         } else if (i != 1) {
         } else {
             if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
-                obj = MapperKt.getGson().fromJson(data, (Class<Object>) CupResultDto.class);
+                try {
+                    obj = MapperKt.getGson().fromJson(data, (Class<Object>) CupResultDto.class);
+                } catch (JsonParseException unused2) {
+                }
             }
             onResult((CupResultDto) obj);
         }

@@ -1997,7 +1997,10 @@ public final class Hud extends SAMPUIElement {
                                 } else if (i == BackendHudIds.SET_NATIVE_HUD_TIMER.getSubId()) {
                                     NativeProvider nativeProvider = this.nativeProvider;
                                     if (MapperKt.isJsonValid(data) && !Intrinsics.areEqual(data, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(data, "{}") && data.length() != 0) {
-                                        obj = MapperKt.getGson().fromJson(data, (Class<Object>) NativeHudTimer.class);
+                                        try {
+                                            obj = MapperKt.getGson().fromJson(data, (Class<Object>) NativeHudTimer.class);
+                                        } catch (JsonParseException unused) {
+                                        }
                                     }
                                     nativeProvider.setNativeHudTimer2((NativeHudTimer) obj);
                                     Unit unit69 = Unit.INSTANCE;
@@ -2245,12 +2248,12 @@ public final class Hud extends SAMPUIElement {
                 Hud hud = this;
                 Object fromJson = GsonStore.INSTANCE.getGson().fromJson(obj, (Class<Object>) String.class);
                 Intrinsics.checkNotNullExpressionValue(fromJson, "fromJson(...)");
-                str2 = Result.m9987constructorimpl((String) fromJson);
+                str2 = Result.mNconstructorimpl((String) fromJson);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                str2 = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                str2 = Result.mNconstructorimpl(ResultKt.createFailure(th));
             }
-            if (!Result.m9993isFailureimpl(str2)) {
+            if (!Result.mNisFailureimpl(str2)) {
                 str = str2;
             }
             return str;
@@ -2272,20 +2275,20 @@ public final class Hud extends SAMPUIElement {
     }
 
     private final boolean isWorkCounterVisible(String str) {
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             Hud hud = this;
-            m9987constructorimpl = Result.m9987constructorimpl(Boolean.valueOf(((TaximeterModel) MapperKt.toModel(str, TaximeterModel.class)).getShow() != 0));
+            mNconstructorimpl = Result.mNconstructorimpl(Boolean.valueOf(((TaximeterModel) MapperKt.toModel(str, TaximeterModel.class)).getShow() != 0));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9990exceptionOrNullimpl(m9987constructorimpl) != null) {
+        if (Result.mNexceptionOrNullimpl(mNconstructorimpl) != null) {
             Integer intOrNull = StringsKt.toIntOrNull(str);
-            m9987constructorimpl = Boolean.valueOf((intOrNull != null ? intOrNull.intValue() : 0) != 0);
+            mNconstructorimpl = Boolean.valueOf((intOrNull != null ? intOrNull.intValue() : 0) != 0);
         }
-        return ((Boolean) m9987constructorimpl).booleanValue();
+        return ((Boolean) mNconstructorimpl).booleanValue();
     }
 
     private final void setServerID(ServerInfoItem serverInfoItem) {

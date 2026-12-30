@@ -1,6 +1,7 @@
 package ru.mrlargha.commonui.utils;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
@@ -776,7 +777,7 @@ public final class UtilsKt {
     public static final boolean setDragClick(InventoryItem itemVal, View view) {
         Intrinsics.checkNotNullParameter(itemVal, "itemVal");
         Intrinsics.checkNotNullParameter(view, "view");
-        view.startDragAndDrop(null, new View.DragShadowBuilder(view), new InventoryDragState(InventoryItem.copy$default(itemVal, 0, null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, null, null, false, false, null, null, null, null, null, null, null, 268173311, null), view), 0);
+        view.startDragAndDrop(ClipData.newPlainText("", ""), new View.DragShadowBuilder(view), new InventoryDragState(InventoryItem.copy$default(itemVal, 0, null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, 0, null, null, false, false, null, null, null, null, null, null, null, 268173311, null), view), 0);
         return true;
     }
 
@@ -886,7 +887,7 @@ public final class UtilsKt {
     public static final void checkItemsName(Context context, boolean z, Function1<? super Boolean, Unit> function1) {
         boolean z2;
         boolean z3;
-        Object m9987constructorimpl;
+        Object mNconstructorimpl;
         Intrinsics.checkNotNullParameter(context, "context");
         String inventoryCatalogKey = InventoryCatalogKt.inventoryCatalogKey(z);
         synchronized (inventoryCatalogLoadLock) {
@@ -917,18 +918,18 @@ public final class UtilsKt {
                 Context applicationContext = context.getApplicationContext();
                 Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
                 ArizonaRetrofit arizonaRetrofit = new ArizonaRetrofit(applicationContext, 0);
-                m9987constructorimpl = Result.m9987constructorimpl(TuplesKt.to(arizonaRetrofit, ArizonaRetrofit.create$default(arizonaRetrofit, InventoryApi.class, false, null, null, 14, null)));
+                mNconstructorimpl = Result.mNconstructorimpl(TuplesKt.to(arizonaRetrofit, ArizonaRetrofit.create$default(arizonaRetrofit, InventoryApi.class, false, null, null, 14, null)));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9987constructorimpl = Result.m9987constructorimpl(ResultKt.createFailure(th));
+                mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
             }
-            Throwable m9990exceptionOrNullimpl = Result.m9990exceptionOrNullimpl(m9987constructorimpl);
-            if (m9990exceptionOrNullimpl != null) {
-                Log.e("InventoryCatalog", "Unable to create catalog '" + inventoryCatalogKey + "' request", m9990exceptionOrNullimpl);
+            Throwable mNexceptionOrNullimpl = Result.mNexceptionOrNullimpl(mNconstructorimpl);
+            if (mNexceptionOrNullimpl != null) {
+                Log.e("InventoryCatalog", "Unable to create catalog '" + inventoryCatalogKey + "' request", mNexceptionOrNullimpl);
                 BuildersKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getMain().getImmediate()), null, null, new UtilsKt$checkItemsName$clientAndApi$2$1(inventoryCatalogKey, null), 3, null);
                 return;
             }
-            Pair pair = (Pair) m9987constructorimpl;
+            Pair pair = (Pair) mNconstructorimpl;
             BuildersKt.launch$default(((ArizonaRetrofit) pair.component1()).getScope(), Dispatchers.getIO(), null, new UtilsKt$checkItemsName$3((InventoryApi) pair.component2(), inventoryCatalogKey, null), 2, null);
         }
     }

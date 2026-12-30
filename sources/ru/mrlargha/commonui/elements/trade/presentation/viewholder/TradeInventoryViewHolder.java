@@ -4,11 +4,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.DragEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.widget.ImageView;
 import androidx.appcompat.widget.AppCompatImageView;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.Iterator;
 import java.util.concurrent.CancellationException;
@@ -198,14 +195,6 @@ public final class TradeInventoryViewHolder extends RecyclerView.ViewHolder {
                 tradeInventoryViewHolder.onItemDropped.invoke(new DraggedItem(inventoryDragState.getItem(), tradeInventoryViewHolder.getLayoutPosition()));
             }
             view.invalidate();
-            InventoryDragState inventoryDragState2 = UtilsKt.getInventoryDragState(dragEvent);
-            View sourceView = inventoryDragState2 != null ? inventoryDragState2.getSourceView() : null;
-            ConstraintLayout constraintLayout = sourceView instanceof ConstraintLayout ? (ConstraintLayout) sourceView : null;
-            ViewParent parent = constraintLayout != null ? constraintLayout.getParent() : null;
-            ViewGroup viewGroup = parent instanceof ViewGroup ? parent : null;
-            if (viewGroup != null) {
-                viewGroup.removeView(constraintLayout);
-            }
             tradeInventoryViewHolder.scrollHandler.removeCallbacks(tradeInventoryViewHolder.scrollRunnable);
             return true;
         } else {
