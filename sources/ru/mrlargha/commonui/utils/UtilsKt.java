@@ -7,7 +7,6 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.provider.Settings;
@@ -100,7 +99,7 @@ public final class UtilsKt {
     private static final UtilsKt$inventoryIconBitmapCache$1 inventoryIconBitmapCache;
     private static final Mutex[] inventoryIconDecodeMutexes;
     private static final Semaphore inventoryIconPreloadSemaphore;
-    private static ZipFile zipFileIcons;
+    private static volatile ZipFile zipFileIcons;
     private static volatile Map<Integer, ItemsInfo> itemsNameById = MapsKt.emptyMap();
     private static volatile List<ItemsInfo> itemsName = CollectionsKt.emptyList();
     private static final Object inventoryCatalogLoadLock = new Object();
@@ -227,12 +226,11 @@ public final class UtilsKt {
     public static final int getKeyboardHeightOrNull(Activity activity) {
         Intrinsics.checkNotNullParameter(activity, "<this>");
         View findViewById = activity.findViewById(16908290);
-        Rect rect = new Rect();
-        findViewById.getWindowVisibleDisplayFrame(rect);
         int height = findViewById.getRootView().getHeight();
-        int height2 = height - rect.height();
-        if (height2 > height * 0.15d) {
-            return height2;
+        Intrinsics.checkNotNull(findViewById);
+        int keyboardOverlap = WindowLayoutKt.keyboardOverlap(findViewById);
+        if (keyboardOverlap > height * 0.15d) {
+            return keyboardOverlap;
         }
         return 0;
     }

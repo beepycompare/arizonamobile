@@ -9,7 +9,6 @@ import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.widget.EditText;
 import android.widget.Toast;
 import androidx.autofill.HintConstants;
@@ -50,6 +49,7 @@ import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
+import ru.mrlargha.commonui.utils.WindowLayoutKt;
 @Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b \n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 M2\u00020\u0001:\u0001MB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010&\u001a\u00020'H\u0002J\b\u0010(\u001a\u00020'H\u0002J\b\u0010)\u001a\u00020'H\u0002J\f\u0010*\u001a\u00020'*\u00020+H\u0002J\u0016\u0010,\u001a\u00020'2\u0006\u0010-\u001a\u00020\u00052\u0006\u0010.\u001a\u00020\u001bJ\n\u0010/\u001a\u0004\u0018\u00010\u001bH\u0002J\b\u00100\u001a\u00020'H\u0002J\b\u00101\u001a\u00020'H\u0002J\b\u00102\u001a\u00020'H\u0002J\b\u00103\u001a\u00020'H\u0002J\b\u00104\u001a\u00020'H\u0002J\b\u00105\u001a\u00020'H\u0002J\b\u00106\u001a\u00020'H\u0002J\b\u00107\u001a\u00020'H\u0002J\u0018\u00108\u001a\u00020'2\u0006\u00109\u001a\u00020\u00052\u0006\u0010:\u001a\u00020\u001bH\u0002J\u0010\u0010;\u001a\u00020'2\u0006\u0010\u001f\u001a\u00020\u001bH\u0002J\n\u0010<\u001a\u0004\u0018\u00010\u001bH\u0002J\u0012\u0010=\u001a\u00020'2\b\u0010 \u001a\u0004\u0018\u00010\u001bH\u0002J\n\u0010>\u001a\u0004\u0018\u00010\u001bH\u0002J\n\u0010?\u001a\u0004\u0018\u00010\u001bH\u0002J\n\u0010@\u001a\u0004\u0018\u00010\u001bH\u0002J\u0006\u0010A\u001a\u00020'J\u0010\u0010B\u001a\u00020'2\u0006\u0010C\u001a\u00020\u001eH\u0016J\b\u0010D\u001a\u00020'H\u0016J\b\u0010E\u001a\u00020'H\u0002J\b\u0010F\u001a\u00020\u001eH\u0002J\b\u0010G\u001a\u00020'H\u0002J \u0010H\u001a\u00020'2\u0006\u0010I\u001a\u00020\u001b2\u0006\u0010J\u001a\u00020\u001b2\u0006\u0010!\u001a\u00020\u001eH\u0002J\n\u0010K\u001a\u0004\u0018\u00010LH\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u001b0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u001b0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006N"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/Authorization;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "getTargetActivity", "()Landroid/app/Activity;", "getBackendID", "()I", "authorization", "Landroidx/constraintlayout/widget/ConstraintLayout;", "authorizationBinding", "Lru/mrlargha/commonui/databinding/AuthorizationBinding;", "loginButtonCooldown", "Lru/mrlargha/commonui/elements/authorization/presentation/screen/AuthorizationButtonCooldown;", "videoBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", MailCardAdapter.PAYLOAD_TIMER, "Landroid/os/CountDownTimer;", "sharedPreferences", "Landroid/content/SharedPreferences;", "arizonaLogotypeUri", "", "rodinaLogotypeUri", "isLoginError", "", "localPassword", "localUsername", "rememberMe", "arizonaServers", "", "rodinaServers", "recoveryHandlerId", "setFilter", "", "restoreSavedCreds", "loginAction", "checkRaisingContent", "Landroid/widget/EditText;", "onServerMessage", "actionType", "data", "getPassword", "checkBoxEnabled", "resetLoginText", "checkboxDisable", "enableError", "disableError", "disableLoading", "enableLoginButton", "disableLoginButton", "installServerLogotype", "serverId", "logotypeUri", "setLocalPassword", "getLocalPassword", "setLocalUsername", "getLocalUsername", "getUsername", "getServerId", "hideLoader", "setVisible", "visible", "onRemovedFromAuthorizationFlow", "setRegisteredState", "getRegisteredState", "setRegistrationWindow", "addRegData", HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, "getUserAuthData", "Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationAccount$ContainerData;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class Authorization implements InterfaceController {
     private static final long ALREADY_IN_GAME_COOLDOWN_MILLIS = 2000;
@@ -141,10 +141,12 @@ public final class Authorization implements InterfaceController {
         KeyboardEditText authPasswordEdit = bind.authPasswordEdit;
         Intrinsics.checkNotNullExpressionValue(authPasswordEdit, "authPasswordEdit");
         checkRaisingContent(authPasswordEdit);
-        bind.authUsernameEdit.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+        KeyboardEditText authUsernameEdit2 = bind.authUsernameEdit;
+        Intrinsics.checkNotNullExpressionValue(authUsernameEdit2, "authUsernameEdit");
+        WindowLayoutKt.doOnGlobalLayoutWhileAttached(authUsernameEdit2, new Function0() {
             @Override
-            public final void onGlobalLayout() {
-                Authorization._init_$lambda$4(Authorization.this);
+            public final Object invoke() {
+                return Authorization._init_$lambda$4(Authorization.this);
             }
         });
         KeyboardEditText authPasswordEdit2 = bind.authPasswordEdit;
@@ -219,7 +221,7 @@ public final class Authorization implements InterfaceController {
         authorization.rememberMe = true;
     }
 
-    static final void _init_$lambda$4(Authorization authorization) {
+    static final Unit _init_$lambda$4(Authorization authorization) {
         String obj;
         Editable text;
         Editable text2;
@@ -230,21 +232,21 @@ public final class Authorization implements InterfaceController {
         } else {
             obj = StringsKt.trim((CharSequence) String.valueOf(authorization.authorizationBinding.authUsernameEdit.getText())).toString();
         }
-        if (authUsernameEdit.getText() == null || !(!StringsKt.isBlank(text)) || (text2 = authUsernameEdit.getText()) == null || !(!StringsKt.isBlank(text2)) || Intrinsics.areEqual(authorization.getLocalUsername(), obj)) {
-            return;
-        }
-        if (authorization.timer != null) {
-            authorization.resetLoginText();
-            CountDownTimer countDownTimer = authorization.timer;
-            if (countDownTimer == null) {
-                Intrinsics.throwUninitializedPropertyAccessException(MailCardAdapter.PAYLOAD_TIMER);
-                countDownTimer = null;
+        if (authUsernameEdit.getText() != null && (!StringsKt.isBlank(text)) && (text2 = authUsernameEdit.getText()) != null && (!StringsKt.isBlank(text2)) && !Intrinsics.areEqual(authorization.getLocalUsername(), obj)) {
+            if (authorization.timer != null) {
+                authorization.resetLoginText();
+                CountDownTimer countDownTimer = authorization.timer;
+                if (countDownTimer == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException(MailCardAdapter.PAYLOAD_TIMER);
+                    countDownTimer = null;
+                }
+                countDownTimer.cancel();
             }
-            countDownTimer.cancel();
+            authorization.setLocalUsername(obj);
+            authorization.disableError();
+            authorization.enableLoginButton();
         }
-        authorization.setLocalUsername(obj);
-        authorization.disableError();
-        authorization.enableLoginButton();
+        return Unit.INSTANCE;
     }
 
     static final void _init_$lambda$6(Authorization authorization, View view) {
@@ -423,33 +425,37 @@ public final class Authorization implements InterfaceController {
         });
     }
 
-    public static final void checkRaisingContent$lambda$0$0(final AuthorizationBinding authorizationBinding, EditText editText, final Authorization authorization, final Ref.IntRef intRef) {
+    public static final void checkRaisingContent$lambda$0$0(final AuthorizationBinding authorizationBinding, final EditText editText, final Authorization authorization, final Ref.IntRef intRef) {
         int[] iArr = new int[2];
         authorizationBinding.authPasswordEdit.getLocationOnScreen(iArr);
         final int height = iArr[1] + authorizationBinding.authPasswordEdit.getHeight();
         final int height2 = authorizationBinding.authBackground.getRootView().getHeight();
-        editText.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+        WindowLayoutKt.doOnGlobalLayoutWhileAttached(editText, new Function0() {
             @Override
-            public void onGlobalLayout() {
-                int keyboardHeightOrNull = UtilsKt.getKeyboardHeightOrNull(Authorization.this.getTargetActivity());
-                if (keyboardHeightOrNull != intRef.element) {
-                    intRef.element = keyboardHeightOrNull;
-                    Log.e("auth", String.valueOf(intRef.element));
-                    if (intRef.element == 0) {
-                        authorizationBinding.authBackground.setTranslationY(0.0f);
-                        return;
-                    }
-                    int i = height2 - intRef.element;
-                    int i2 = height;
-                    AuthorizationBinding authorizationBinding2 = authorizationBinding;
-                    if (i2 > i) {
-                        authorizationBinding2.authBackground.setTranslationY(-(i2 - i));
-                    } else {
-                        authorizationBinding2.authBackground.setTranslationY(0.0f);
-                    }
-                }
+            public final Object invoke() {
+                Unit checkRaisingContent$lambda$0$0$0;
+                checkRaisingContent$lambda$0$0$0 = Authorization.checkRaisingContent$lambda$0$0$0(editText, authorization, intRef, height2, height, authorizationBinding);
+                return checkRaisingContent$lambda$0$0$0;
             }
         });
+    }
+
+    public static final Unit checkRaisingContent$lambda$0$0$0(EditText editText, Authorization authorization, Ref.IntRef intRef, int i, int i2, AuthorizationBinding authorizationBinding) {
+        if (editText.isShown()) {
+            int keyboardHeightOrNull = UtilsKt.getKeyboardHeightOrNull(authorization.targetActivity);
+            if (keyboardHeightOrNull != intRef.element) {
+                intRef.element = keyboardHeightOrNull;
+                Log.e("auth", String.valueOf(intRef.element));
+                int i3 = i - intRef.element;
+                if (intRef.element != 0 && i2 > i3) {
+                    authorizationBinding.authBackground.setTranslationY(-(i2 - i3));
+                } else {
+                    authorizationBinding.authBackground.setTranslationY(0.0f);
+                }
+            }
+            return Unit.INSTANCE;
+        }
+        return Unit.INSTANCE;
     }
 
     public final void onServerMessage(int i, String data) {

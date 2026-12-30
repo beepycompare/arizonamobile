@@ -6,7 +6,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.UpdateService", f = "UpdateService.kt", i = {0, 0, 0, 0}, l = {539}, m = "auditFinalizationMetadataIfNeeded", n = {"scope", "stateStore", "maintenance", RemoteConfigConstants.ResponseFieldKey.STATE}, nl = {540}, s = {"L$0", "L$1", "L$2", "L$3"}, v = 2)
+@DebugMetadata(c = "com.arizona.launcher.UpdateService", f = "UpdateService.kt", i = {0, 0, 0, 0}, l = {562}, m = "auditFinalizationMetadataIfNeeded", n = {"scope", "stateStore", "maintenance", RemoteConfigConstants.ResponseFieldKey.STATE}, nl = {563}, s = {"L$0", "L$1", "L$2", "L$3"}, v = 2)
 final class UpdateService$auditFinalizationMetadataIfNeeded$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;

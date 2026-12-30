@@ -76,6 +76,7 @@ import com.arizona.launcher.ui.notifications.NotificationsViewModel;
 import com.arizona.launcher.updater.apk.LauncherApkDownloader;
 import com.arizona.launcher.util.FlavorUtilKt;
 import com.arizona.launcher.util.ProjectLocale;
+import com.arizona.launcher.util.UtilsKt;
 import com.arkivanov.decompose.RetainedComponentKt;
 import com.google.android.gms.common.internal.ImagesContract;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -155,11 +156,10 @@ import kotlinx.coroutines.Job;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import org.json.JSONObject;
 import ru.mrlargha.commonui.utils.StringKt;
-import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.metrics.MetricsFunsKt;
 import ru.mrlargha.huawei.CheckHuaweiVersionImpl;
 import ru.mrlargha.rustore.CheckRuStoreVersionImpl;
-@Metadata(d1 = {"\u0000\u008a\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\"\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000*\u0002º\u0001\b\u0007\u0018\u0000 ¼\u00012\u00020\u0001:\u0006¼\u0001½\u0001¾\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010E\u001a\u00020\u001b2\u0006\u0010F\u001a\u00020GH\u0014J*\u0010H\u001a\u00020\u001b2\b\u0010I\u001a\u0004\u0018\u00010JH\u0015b\u0016\bK\u0012\u0012\bL\u0012\u000e\b\fJ\u0004\b\b(MJ\u0004\b\b(NJ\u0010\u0010O\u001a\u00020\u001b2\u0006\u0010P\u001a\u00020JH\u0014J\u0010\u0010Q\u001a\u00020\u001b2\u0006\u0010R\u001a\u00020SH\u0014J\b\u0010T\u001a\u00020\u001bH\u0014J\b\u0010U\u001a\u00020\u001bH\u0014J\b\u0010V\u001a\u00020\u001bH\u0002J\b\u0010W\u001a\u00020\u001bH\u0002J\u0010\u0010X\u001a\u00020)2\u0006\u0010Y\u001a\u00020\"H\u0002J\u001e\u0010Z\u001a\u00020\u001b2\u0014\u0010[\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010)\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\b\u0010]\u001a\u00020\u001bH\u0002J\b\u0010^\u001a\u00020\u001bH\u0002J\b\u0010_\u001a\u00020\u001bH\u0002J\b\u0010`\u001a\u00020\u001bH\u0002J\b\u0010a\u001a\u00020\u001bH\u0002J\b\u0010b\u001a\u00020\u001bH\u0002J\u0010\u0010c\u001a\u00020\u00172\u0006\u0010d\u001a\u00020GH\u0002J\u0010\u0010e\u001a\u00020\u001b2\u0006\u0010d\u001a\u00020GH\u0002J\b\u0010f\u001a\u00020\u001bH\u0002J\b\u0010g\u001a\u00020\u001bH\u0002J\b\u0010h\u001a\u00020\u001bH\u0002J\u0018\u0010i\u001a\u00020\u001b2\u0006\u0010j\u001a\u00020)2\u0006\u0010k\u001a\u00020)H\u0002J\b\u0010l\u001a\u00020\u001bH\u0002J\b\u0010m\u001a\u00020\u001bH\u0014J\b\u0010n\u001a\u00020\u001bH\u0014J\b\u0010o\u001a\u00020\u001bH\u0014J\b\u0010p\u001a\u00020\u001bH\u0002J\b\u0010q\u001a\u00020\u001bH\u0002J\b\u0010r\u001a\u00020\u0017H\u0002J\b\u0010s\u001a\u00020\u001bH\u0002J\u001c\u0010t\u001a\u00020\u001b2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002J$\u0010v\u001a\u00020\u001b2\u0006\u0010w\u001a\u00020)2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\b\u0010x\u001a\u00020\u001bH\u0002J\u001e\u0010y\u001a\u00020\u001b2\u0014\u0010z\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\"\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\u001c\u0010{\u001a\u00020\u001b2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002J\u001c\u0010|\u001a\u00020\u001b2\u0012\u0010u\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u001b0\\H\u0002Je\u0010}\u001a\u00020\u001b2\u0006\u0010~\u001a\u00020\u007f2\u001b\b\u0002\u0010\u0080\u0001\u001a\u0014\u0012\u0004\u0012\u00020J\u0012\u0004\u0012\u00020\u001b0\\¢\u0006\u0003\b\u0081\u000126\u0010z\u001a2\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(6\u0012\u0013\u0012\u00110\"¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(7\u0012\u0004\u0012\u00020\u001b03H\u0002J\u0012\u0010\u0082\u0001\u001a\u00020\u001b2\u0007\u0010j\u001a\u00030\u0083\u0001H\u0002J\t\u0010\u0084\u0001\u001a\u00020\u001bH\u0002J\u000f\u0010\u0085\u0001\u001a\u00020\u00172\u0006\u0010d\u001a\u00020GJ\u0012\u0010\u0086\u0001\u001a\u00020\u001b2\u0007\u0010\u0087\u0001\u001a\u00020\u0017H\u0002J\t\u0010\u0088\u0001\u001a\u00020\u001bH\u0002J\u0018\u0010\u0089\u0001\u001a\u00020\u001b2\r\u0010\u008a\u0001\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aH\u0002J\t\u0010\u008b\u0001\u001a\u00020\u001bH\u0002J\t\u0010\u008c\u0001\u001a\u00020\u001bH\u0002J\t\u0010\u008d\u0001\u001a\u00020\u0017H\u0002J\t\u0010\u008e\u0001\u001a\u00020\u001bH\u0002J\t\u0010\u008f\u0001\u001a\u00020\u001bH\u0002J\u0013\u0010\u0090\u0001\u001a\u00020\u001b2\b\u0010\u0091\u0001\u001a\u00030\u0092\u0001H\u0002J\t\u0010\u0093\u0001\u001a\u00020\u001bH\u0002J,\u0010\u0094\u0001\u001a\u00030\u0095\u0001*\u00030\u0096\u00012\u0006\u0010k\u001a\u00020)2\u0007\u0010\u0097\u0001\u001a\u00020\u007f2\n\b\u0002\u0010\u0098\u0001\u001a\u00030\u0099\u0001H\u0002J\t\u0010\u009a\u0001\u001a\u00020\u001bH\u0002J!\u0010\u009b\u0001\u001a\u00020\u001b2\u0016\b\u0002\u0010\u009c\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u0001H\u0002J\u0013\u0010\u009e\u0001\u001a\u00020\u001b2\b\u0010I\u001a\u0004\u0018\u00010JH\u0002J\u0013\u0010\u009f\u0001\u001a\u00020\u001b2\b\u0010R\u001a\u0004\u0018\u00010SH\u0002J-\u0010 \u0001\u001a\u00020\u001b2\u0014\u0010¡\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u00012\f\b\u0002\u0010¢\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\f\u0010¤\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\f\u0010¥\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\t\u0010¦\u0001\u001a\u00020\u001bH\u0002J\f\u0010§\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\u0013\u0010¨\u0001\u001a\u00020\u001b2\b\u0010¢\u0001\u001a\u00030£\u0001H\u0002J\t\u0010©\u0001\u001a\u00020\u001bH\u0002J\f\u0010ª\u0001\u001a\u0005\u0018\u00010£\u0001H\u0002J\u0013\u0010«\u0001\u001a\u00020\u001b2\b\u0010¢\u0001\u001a\u00030£\u0001H\u0002J\t\u0010¬\u0001\u001a\u00020\u001bH\u0002J\u0018\u0010\u00ad\u0001\u001a\u0004\u0018\u00010\"*\u0005\u0018\u00010®\u0001H\u0002¢\u0006\u0003\u0010¯\u0001J\u0019\u0010°\u0001\u001a\u00020\u0017*\u00030£\u00012\t\b\u0002\u0010±\u0001\u001a\u00020\"H\u0002J \u0010²\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u00012\b\u0010³\u0001\u001a\u00030´\u0001H\u0002J \u0010µ\u0001\u001a\u000f\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0\u009d\u00012\b\u0010³\u0001\u001a\u00030´\u0001H\u0002J\u000b\u0010¶\u0001\u001a\u0004\u0018\u00010)H\u0002J\u000b\u0010·\u0001\u001a\u0004\u0018\u00010)H\u0002J\t\u0010¸\u0001\u001a\u00020\u001bH\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\t\u001a\u00020\n8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\r\u0010\u000e\u001a\u0004\b\u000b\u0010\fR\u001b\u0010\u000f\u001a\u00020\u00108BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0013\u0010\u000e\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u0019\u001a\r\u0012\u0004\u0012\u00020\u001b0\u001a¢\u0006\u0002\b\u001cX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001dR\u000e\u0010\u001e\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010#\u001a\u00020$8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b'\u0010\u000e\u001a\u0004\b%\u0010&R\u0010\u0010(\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010*\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010+\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010,\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0004\n\u0002\u0010-R\u0012\u0010.\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0004\n\u0002\u0010-R\u000e\u0010/\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000RJ\u00101\u001a>\u0012\u0004\u0012\u00020\"\u00124\u00122\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(6\u0012\u0013\u0012\u00110\"¢\u0006\f\b4\u0012\b\b5\u0012\u0004\b\b(7\u0012\u0004\u0012\u00020\u001b0302X\u0082\u0004¢\u0006\u0002\n\u0000R#\u00108\u001a\u0002098\u0006@\u0006X\u0087.\u0092\u0002\u0002\b>¢\u0006\u000e\n\u0000\u001a\u0004\b:\u0010;\"\u0004\b<\u0010=R#\u0010?\u001a\u00020@8\u0006@\u0006X\u0087.\u0092\u0002\u0002\b>¢\u0006\u000e\n\u0000\u001a\u0004\bA\u0010B\"\u0004\bC\u0010DR\u0013\u0010¹\u0001\u001a\u00030º\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010»\u0001Ê\u0001\u0003\bÀ\u0001Ê\u0001\u000e\bÁ\u0001\u0012\t\bÂ\u0001\u0012\u0004\b\u0003\u0010\u0000¨\u0006¿\u0001"}, d2 = {"Lcom/arizona/launcher/MainEntrench;", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "mService", "Landroid/os/Messenger;", "mMessenger", "startupCheckGate", "Lcom/arizona/launcher/StartupCheckGate;", "mainViewModel", "Lcom/arizona/launcher/MainViewModel;", "getMainViewModel", "()Lcom/arizona/launcher/MainViewModel;", "mainViewModel$delegate", "Lkotlin/Lazy;", "notificationsViewModel", "Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "getNotificationsViewModel", "()Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "notificationsViewModel$delegate", "referrerClient", "Lcom/android/installreferrer/api/InstallReferrerClient;", "isStartApp", "", "didRunStartupDebugAutoConnect", "launcherContent", "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "Lkotlin/jvm/functions/Function2;", "isGameLaunched", "isLauncherUiReleased", "permissionAsk", "lastStartGameTime", "", "notificationStatsTracker", "Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "getNotificationStatsTracker", "()Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "notificationStatsTracker$delegate", "handledNotificationOpenKey", "", "notificationLaunchRef", "notificationLaunchSentAt", "notificationLaunchReceivedAtMillis", "Ljava/lang/Long;", "notificationLaunchOpenedAtMillis", "didReportNotificationGameLaunch", "nextViceCityRequestId", "pendingViceCityRequests", "", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "success", "sizeBytes", "rootFactory", "Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "getRootFactory", "()Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "setRootFactory", "(Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;)V", "Ljavax/inject/Inject;", "notificationStateHolder", "Lcom/miami/game/feature/notifications/NotificationStateHolder;", "getNotificationStateHolder", "()Lcom/miami/game/feature/notifications/NotificationStateHolder;", "setNotificationStateHolder", "(Lcom/miami/game/feature/notifications/NotificationStateHolder;)V", "attachBaseContext", "newBase", "Landroid/content/Context;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "Landroid/annotation/SuppressLint;", "value", "SourceLockedOrientationActivity", "SetTextI18n", "onSaveInstanceState", "outState", "onNewIntent", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "onStart", "onStop", "releaseLauncherUi", "restoreLauncherUi", "convertBytesToHumanReadable", "bytes", "getCurrentToken", "callback", "Lkotlin/Function1;", "checkHuaweiUpdate", "checkRUStoreUpdate", "saveGameType", "getBuildType", "initTracking", "obtainReferrerDetails", "checkNotificationPermission", "context", "openNotificationSettings", "askPermission", "checkUpdate", "observeData", "createDialog", "message", ImagesContract.URL, "startApp", "onResume", "onPause", "onDestroy", "check", "checkLauncherUpdate", "getFirstOpen", "checkGameUpdate", "enableViceCity", "onComplete", "selectSeason", "seasonTag", "applySeasonRemoteConfig", "inspectViceCityBeforeDisable", "onResult", "keepViceCityContent", "deleteViceCityContent", "sendViceCityRequest", "messageCode", "", "extras", "Lkotlin/ExtensionFunctionType;", "resolveViceCityRequest", "Landroid/os/Message;", "failPendingViceCityRequests", "isOnline", "setProgressVisible", "visible", "showDialog", "showUpdateServerConnectionErrorDialog", "onRetry", "hideDialog", "checkGame", "viceCityEnabledForGame", "connectToTestServer", "tryAutoConnectToSavedDebugServer", "syncConnectionHolderSettings", "sharedPreferences", "Landroid/content/SharedPreferences;", "shareLogs", "sendRequests", "Lkotlinx/coroutines/Job;", "Landroidx/activity/ComponentActivity;", "iterations", "queue", "Lcom/android/volley/RequestQueue;", "startGame", "launchGameActivity", "notificationMetadata", "", "restoreNotificationLaunchState", "handleNotificationIntent", "trackNotificationGameLaunchIfNeeded", TtmlNode.TAG_METADATA, "attribution", "Lcom/arizona/launcher/MainEntrench$NotificationLaunchAttribution;", "currentActiveNotificationLaunchAttribution", "currentNotificationLaunchAttribution", "restoreStoredNotificationLaunchAttribution", "activeStoredNotificationLaunchAttribution", "applyNotificationLaunchAttribution", "clearNotificationLaunchState", "readStoredNotificationLaunchAttribution", "saveNotificationLaunchAttribution", "clearStoredNotificationLaunchAttribution", "toLongOrNull", "", "(Ljava/lang/Object;)Ljava/lang/Long;", "isActive", "nowMillis", "notificationSelectedServerGameLaunchMetadata", "serverType", "Lcom/arizona/launcher/model/servers/ServerType;", "notificationTestServerGameLaunchMetadata", "getNotificationStatsNickname", "getSavedAuthorizationNickname", "flushPendingNotificationStats", "mConnection", "com/arizona/launcher/MainEntrench$mConnection$1", "Lcom/arizona/launcher/MainEntrench$mConnection$1;", "Companion", "IncomingHandler", "NotificationLaunchAttribution", "app", "Ldagger/hilt/android/AndroidEntryPoint;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
+@Metadata(d1 = {"\u0000\u008a\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u001d\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010$\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000*\u0002¾\u0001\b\u0007\u0018\u0000 À\u00012\u00020\u0001:\u0006À\u0001Á\u0001Â\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010C\u001a\u00020\u00192\u0006\u0010D\u001a\u00020EH\u0014J*\u0010F\u001a\u00020\u00192\b\u0010G\u001a\u0004\u0018\u00010HH\u0015b\u0016\bI\u0012\u0012\bJ\u0012\u000e\b\fJ\u0004\b\b(KJ\u0004\b\b(LJ\u0010\u0010M\u001a\u00020\u00192\u0006\u0010N\u001a\u00020HH\u0014J\u0010\u0010O\u001a\u00020\u00192\u0006\u0010P\u001a\u00020QH\u0014J\b\u0010R\u001a\u00020\u0019H\u0014J\b\u0010S\u001a\u00020\u0019H\u0014J\b\u0010T\u001a\u00020\u0019H\u0002J\b\u0010U\u001a\u00020\u0019H\u0002J\u0010\u0010V\u001a\u00020'2\u0006\u0010W\u001a\u00020 H\u0002J\u001e\u0010X\u001a\u00020\u00192\u0014\u0010Y\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010'\u0012\u0004\u0012\u00020\u00190ZH\u0002J\b\u0010[\u001a\u00020\u0019H\u0002J\b\u0010\\\u001a\u00020\u0019H\u0002J\b\u0010]\u001a\u00020\u0019H\u0002J\b\u0010^\u001a\u00020\u0019H\u0002J\b\u0010_\u001a\u00020\u0019H\u0002J \u0010`\u001a\u00020\u00192\u0006\u0010a\u001a\u00020b2\u0006\u0010c\u001a\u00020d2\u0006\u0010e\u001a\u00020 H\u0002J\u0010\u0010f\u001a\u00020\u00152\u0006\u0010g\u001a\u00020EH\u0002J\u0010\u0010h\u001a\u00020\u00192\u0006\u0010g\u001a\u00020EH\u0002J\b\u0010i\u001a\u00020\u0019H\u0002J\b\u0010j\u001a\u00020\u0019H\u0002J\b\u0010k\u001a\u00020\u0019H\u0002J\u0018\u0010l\u001a\u00020\u00192\u0006\u0010m\u001a\u00020'2\u0006\u0010n\u001a\u00020'H\u0002J\b\u0010o\u001a\u00020\u0019H\u0002J\b\u0010p\u001a\u00020\u0019H\u0014J\b\u0010q\u001a\u00020\u0019H\u0014J\b\u0010r\u001a\u00020\u0019H\u0014J\b\u0010s\u001a\u00020\u0019H\u0002J\b\u0010t\u001a\u00020\u0019H\u0002J\b\u0010u\u001a\u00020\u0015H\u0002J\b\u0010v\u001a\u00020\u0019H\u0002J\u001c\u0010w\u001a\u00020\u00192\u0012\u0010x\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u00190ZH\u0002J$\u0010y\u001a\u00020\u00192\u0006\u0010z\u001a\u00020'2\u0012\u0010x\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u00190ZH\u0002J\b\u0010{\u001a\u00020\u0019H\u0002J\u001e\u0010|\u001a\u00020\u00192\u0014\u0010}\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010 \u0012\u0004\u0012\u00020\u00190ZH\u0002J\u001c\u0010~\u001a\u00020\u00192\u0012\u0010x\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u00190ZH\u0002J\u001c\u0010\u007f\u001a\u00020\u00192\u0012\u0010x\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u00190ZH\u0002Jh\u0010\u0080\u0001\u001a\u00020\u00192\b\u0010\u0081\u0001\u001a\u00030\u0082\u00012\u001b\b\u0002\u0010\u0083\u0001\u001a\u0014\u0012\u0004\u0012\u00020H\u0012\u0004\u0012\u00020\u00190Z¢\u0006\u0003\b\u0084\u000126\u0010}\u001a2\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b2\u0012\b\b3\u0012\u0004\b\b(4\u0012\u0013\u0012\u00110 ¢\u0006\f\b2\u0012\b\b3\u0012\u0004\b\b(5\u0012\u0004\u0012\u00020\u001901H\u0002J\u0012\u0010\u0085\u0001\u001a\u00020\u00192\u0007\u0010m\u001a\u00030\u0086\u0001H\u0002J\t\u0010\u0087\u0001\u001a\u00020\u0019H\u0002J\u000f\u0010\u0088\u0001\u001a\u00020\u00152\u0006\u0010g\u001a\u00020EJ\u0012\u0010\u0089\u0001\u001a\u00020\u00192\u0007\u0010\u008a\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u008b\u0001\u001a\u00020\u0019H\u0002J\u0018\u0010\u008c\u0001\u001a\u00020\u00192\r\u0010\u008d\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\t\u0010\u008e\u0001\u001a\u00020\u0019H\u0002J\t\u0010\u008f\u0001\u001a\u00020\u0019H\u0002J\t\u0010\u0090\u0001\u001a\u00020\u0015H\u0002J\t\u0010\u0091\u0001\u001a\u00020\u0019H\u0002J\t\u0010\u0092\u0001\u001a\u00020\u0019H\u0002J\u0012\u0010\u0093\u0001\u001a\u00020\u00192\u0007\u0010\u0094\u0001\u001a\u00020dH\u0002J\t\u0010\u0095\u0001\u001a\u00020\u0019H\u0002J-\u0010\u0096\u0001\u001a\u00030\u0097\u0001*\u00030\u0098\u00012\u0006\u0010n\u001a\u00020'2\b\u0010\u0099\u0001\u001a\u00030\u0082\u00012\n\b\u0002\u0010\u009a\u0001\u001a\u00030\u009b\u0001H\u0002J\u0018\u0010\u009c\u0001\u001a\u00020\u00192\r\u0010\u009d\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\t\u0010\u009e\u0001\u001a\u00020\u0019H\u0002J!\u0010\u009f\u0001\u001a\u00020\u00192\u0016\b\u0002\u0010 \u0001\u001a\u000f\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020'0¡\u0001H\u0002J\u0013\u0010¢\u0001\u001a\u00020\u00192\b\u0010G\u001a\u0004\u0018\u00010HH\u0002J\u0013\u0010£\u0001\u001a\u00020\u00192\b\u0010P\u001a\u0004\u0018\u00010QH\u0002J-\u0010¤\u0001\u001a\u00020\u00192\u0014\u0010¥\u0001\u001a\u000f\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020'0¡\u00012\f\b\u0002\u0010¦\u0001\u001a\u0005\u0018\u00010§\u0001H\u0002J\f\u0010¨\u0001\u001a\u0005\u0018\u00010§\u0001H\u0002J\f\u0010©\u0001\u001a\u0005\u0018\u00010§\u0001H\u0002J\t\u0010ª\u0001\u001a\u00020\u0019H\u0002J\f\u0010«\u0001\u001a\u0005\u0018\u00010§\u0001H\u0002J\u0013\u0010¬\u0001\u001a\u00020\u00192\b\u0010¦\u0001\u001a\u00030§\u0001H\u0002J\t\u0010\u00ad\u0001\u001a\u00020\u0019H\u0002J\f\u0010®\u0001\u001a\u0005\u0018\u00010§\u0001H\u0002J\u0013\u0010¯\u0001\u001a\u00020\u00192\b\u0010¦\u0001\u001a\u00030§\u0001H\u0002J\t\u0010°\u0001\u001a\u00020\u0019H\u0002J\u0018\u0010±\u0001\u001a\u0004\u0018\u00010 *\u0005\u0018\u00010²\u0001H\u0002¢\u0006\u0003\u0010³\u0001J\u0019\u0010´\u0001\u001a\u00020\u0015*\u00030§\u00012\t\b\u0002\u0010µ\u0001\u001a\u00020 H\u0002J \u0010¶\u0001\u001a\u000f\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020'0¡\u00012\b\u0010·\u0001\u001a\u00030¸\u0001H\u0002J \u0010¹\u0001\u001a\u000f\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020'0¡\u00012\b\u0010·\u0001\u001a\u00030¸\u0001H\u0002J\u000b\u0010º\u0001\u001a\u0004\u0018\u00010'H\u0002J\u000b\u0010»\u0001\u001a\u0004\u0018\u00010'H\u0002J\t\u0010¼\u0001\u001a\u00020\u0019H\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\t\u001a\u00020\n8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\r\u0010\u000e\u001a\u0004\b\u000b\u0010\fR\u001b\u0010\u000f\u001a\u00020\u00108BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0013\u0010\u000e\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u0017\u001a\r\u0012\u0004\u0012\u00020\u00190\u0018¢\u0006\u0002\b\u001aX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010!\u001a\u00020\"8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b%\u0010\u000e\u001a\u0004\b#\u0010$R\u0010\u0010&\u001a\u0004\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010(\u001a\u0004\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010)\u001a\u0004\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010*\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0004\n\u0002\u0010+R\u0012\u0010,\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0004\n\u0002\u0010+R\u000e\u0010-\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000RJ\u0010/\u001a>\u0012\u0004\u0012\u00020 \u00124\u00122\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b2\u0012\b\b3\u0012\u0004\b\b(4\u0012\u0013\u0012\u00110 ¢\u0006\f\b2\u0012\b\b3\u0012\u0004\b\b(5\u0012\u0004\u0012\u00020\u00190100X\u0082\u0004¢\u0006\u0002\n\u0000R#\u00106\u001a\u0002078\u0006@\u0006X\u0087.\u0092\u0002\u0002\b<¢\u0006\u000e\n\u0000\u001a\u0004\b8\u00109\"\u0004\b:\u0010;R#\u0010=\u001a\u00020>8\u0006@\u0006X\u0087.\u0092\u0002\u0002\b<¢\u0006\u000e\n\u0000\u001a\u0004\b?\u0010@\"\u0004\bA\u0010BR\u0013\u0010½\u0001\u001a\u00030¾\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010¿\u0001Ê\u0001\u0003\bÄ\u0001Ê\u0001\u000e\bÅ\u0001\u0012\t\bÆ\u0001\u0012\u0004\b\u0003\u0010\u0000¨\u0006Ã\u0001"}, d2 = {"Lcom/arizona/launcher/MainEntrench;", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "mService", "Landroid/os/Messenger;", "mMessenger", "startupCheckGate", "Lcom/arizona/launcher/StartupCheckGate;", "mainViewModel", "Lcom/arizona/launcher/MainViewModel;", "getMainViewModel", "()Lcom/arizona/launcher/MainViewModel;", "mainViewModel$delegate", "Lkotlin/Lazy;", "notificationsViewModel", "Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "getNotificationsViewModel", "()Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "notificationsViewModel$delegate", "isStartApp", "", "didRunStartupDebugAutoConnect", "launcherContent", "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "Lkotlin/jvm/functions/Function2;", "isGameLaunched", "isLauncherUiReleased", "permissionAsk", "lastStartGameTime", "", "notificationStatsTracker", "Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "getNotificationStatsTracker", "()Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "notificationStatsTracker$delegate", "handledNotificationOpenKey", "", "notificationLaunchRef", "notificationLaunchSentAt", "notificationLaunchReceivedAtMillis", "Ljava/lang/Long;", "notificationLaunchOpenedAtMillis", "didReportNotificationGameLaunch", "nextViceCityRequestId", "pendingViceCityRequests", "", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "success", "sizeBytes", "rootFactory", "Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "getRootFactory", "()Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "setRootFactory", "(Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;)V", "Ljavax/inject/Inject;", "notificationStateHolder", "Lcom/miami/game/feature/notifications/NotificationStateHolder;", "getNotificationStateHolder", "()Lcom/miami/game/feature/notifications/NotificationStateHolder;", "setNotificationStateHolder", "(Lcom/miami/game/feature/notifications/NotificationStateHolder;)V", "attachBaseContext", "newBase", "Landroid/content/Context;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "Landroid/annotation/SuppressLint;", "value", "SourceLockedOrientationActivity", "SetTextI18n", "onSaveInstanceState", "outState", "onNewIntent", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "onStart", "onStop", "releaseLauncherUi", "restoreLauncherUi", "convertBytesToHumanReadable", "bytes", "getCurrentToken", "callback", "Lkotlin/Function1;", "checkHuaweiUpdate", "checkRUStoreUpdate", "saveGameType", "getBuildType", "initTracking", "obtainReferrerDetails", "referrerClient", "Lcom/android/installreferrer/api/InstallReferrerClient;", "referrerPrefs", "Landroid/content/SharedPreferences;", "installedAt", "checkNotificationPermission", "context", "openNotificationSettings", "askPermission", "checkUpdate", "observeData", "createDialog", "message", ImagesContract.URL, "startApp", "onResume", "onPause", "onDestroy", "check", "checkLauncherUpdate", "getFirstOpen", "checkGameUpdate", "enableViceCity", "onComplete", "selectSeason", "seasonTag", "applySeasonRemoteConfig", "inspectViceCityBeforeDisable", "onResult", "keepViceCityContent", "deleteViceCityContent", "sendViceCityRequest", "messageCode", "", "extras", "Lkotlin/ExtensionFunctionType;", "resolveViceCityRequest", "Landroid/os/Message;", "failPendingViceCityRequests", "isOnline", "setProgressVisible", "visible", "showDialog", "showUpdateServerConnectionErrorDialog", "onRetry", "hideDialog", "checkGame", "viceCityEnabledForGame", "connectToTestServer", "tryAutoConnectToSavedDebugServer", "syncConnectionHolderSettings", "sharedPreferences", "shareLogs", "sendRequests", "Lkotlinx/coroutines/Job;", "Landroidx/activity/ComponentActivity;", "iterations", "queue", "Lcom/android/volley/RequestQueue;", "withModelsArchive", "action", "startGame", "launchGameActivity", "notificationMetadata", "", "restoreNotificationLaunchState", "handleNotificationIntent", "trackNotificationGameLaunchIfNeeded", TtmlNode.TAG_METADATA, "attribution", "Lcom/arizona/launcher/MainEntrench$NotificationLaunchAttribution;", "currentActiveNotificationLaunchAttribution", "currentNotificationLaunchAttribution", "restoreStoredNotificationLaunchAttribution", "activeStoredNotificationLaunchAttribution", "applyNotificationLaunchAttribution", "clearNotificationLaunchState", "readStoredNotificationLaunchAttribution", "saveNotificationLaunchAttribution", "clearStoredNotificationLaunchAttribution", "toLongOrNull", "", "(Ljava/lang/Object;)Ljava/lang/Long;", "isActive", "nowMillis", "notificationSelectedServerGameLaunchMetadata", "serverType", "Lcom/arizona/launcher/model/servers/ServerType;", "notificationTestServerGameLaunchMetadata", "getNotificationStatsNickname", "getSavedAuthorizationNickname", "flushPendingNotificationStats", "mConnection", "com/arizona/launcher/MainEntrench$mConnection$1", "Lcom/arizona/launcher/MainEntrench$mConnection$1;", "Companion", "IncomingHandler", "NotificationLaunchAttribution", "app", "Ldagger/hilt/android/AndroidEntryPoint;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 @AndroidEntryPoint
 public final class MainEntrench extends Hilt_MainEntrench {
     private static final String AUTH_PREFS_NAME = "UI_ELEMENTS_SP";
@@ -174,6 +174,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     private static final String PREF_NOTIFICATION_RECEIVED_AT_MILLIS = "received_at_millis";
     private static final String PREF_NOTIFICATION_REF = "notif_ref";
     private static final String PREF_NOTIFICATION_SENT_AT = "sent_at";
+    private static final String PREF_REFERRER_INSTALLED_AT = "referrerInstalledAt";
     private static final String STATE_DID_REPORT_NOTIFICATION_GAME_LAUNCH = "state_did_report_notification_game_launch";
     private static final String STATE_DID_RUN_STARTUP_DEBUG_AUTO_CONNECT = "state_did_run_startup_debug_auto_connect";
     private static final String STATE_NOTIFICATION_OPENED_AT_MILLIS = "state_notification_opened_at_millis";
@@ -199,7 +200,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
     public NotificationStateHolder notificationStateHolder;
     private final Lazy notificationsViewModel$delegate;
     private boolean permissionAsk;
-    private InstallReferrerClient referrerClient;
     @Inject
     public MainComponent.Factory rootFactory;
     public static final Companion Companion = new Companion(null);
@@ -280,7 +280,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         });
     }
 
-    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0013\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lcom/arizona/launcher/MainEntrench$Companion;", "", "<init>", "()V", "TAG", "", "STATE_DID_RUN_STARTUP_DEBUG_AUTO_CONNECT", "STATE_NOTIFICATION_OPEN_KEY", "STATE_NOTIFICATION_OPEN_REF", "STATE_NOTIFICATION_SENT_AT", "STATE_NOTIFICATION_RECEIVED_AT_MILLIS", "STATE_DID_REPORT_NOTIFICATION_GAME_LAUNCH", "AUTH_PREFS_NAME", "AUTH_REG_DATA_KEY", "AUTH_SERVER_ID_KEY", "AUTH_USERNAME_KEY", "STATE_NOTIFICATION_OPENED_AT_MILLIS", "NOTIFICATION_ATTRIBUTION_PREFS_NAME", "PREF_NOTIFICATION_OPEN_KEY", "PREF_NOTIFICATION_REF", "PREF_NOTIFICATION_SENT_AT", "PREF_NOTIFICATION_RECEIVED_AT_MILLIS", "PREF_NOTIFICATION_OPENED_AT_MILLIS", "PREF_NOTIFICATION_DID_REPORT_GAME_LAUNCH", "NOTIFICATION_GAME_ENTRY_WINDOW_MS", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0014\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Lcom/arizona/launcher/MainEntrench$Companion;", "", "<init>", "()V", "TAG", "", "STATE_DID_RUN_STARTUP_DEBUG_AUTO_CONNECT", "STATE_NOTIFICATION_OPEN_KEY", "STATE_NOTIFICATION_OPEN_REF", "STATE_NOTIFICATION_SENT_AT", "STATE_NOTIFICATION_RECEIVED_AT_MILLIS", "STATE_DID_REPORT_NOTIFICATION_GAME_LAUNCH", "PREF_REFERRER_INSTALLED_AT", "AUTH_PREFS_NAME", "AUTH_REG_DATA_KEY", "AUTH_SERVER_ID_KEY", "AUTH_USERNAME_KEY", "STATE_NOTIFICATION_OPENED_AT_MILLIS", "NOTIFICATION_ATTRIBUTION_PREFS_NAME", "PREF_NOTIFICATION_OPEN_KEY", "PREF_NOTIFICATION_REF", "PREF_NOTIFICATION_SENT_AT", "PREF_NOTIFICATION_RECEIVED_AT_MILLIS", "PREF_NOTIFICATION_OPENED_AT_MILLIS", "PREF_NOTIFICATION_DID_REPORT_GAME_LAUNCH", "NOTIFICATION_GAME_ENTRY_WINDOW_MS", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
     public static final class Companion {
         public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -408,10 +408,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
                     }
                 });
             }
-            String string2 = defaultSharedPreferences.getString("referrerUrl", "");
-            if (string2 != null && string2.length() == 0) {
-                initTracking();
-            }
+            initTracking();
             if (Build.VERSION.SDK_INT >= 26) {
                 if (!getFirstOpen()) {
                     Context applicationContext2 = getApplicationContext();
@@ -455,10 +452,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     static final Unit onCreate$lambda$0(MainEntrench mainEntrench) {
-        if (UtilsKt.getZipFileIcons() == null) {
-            com.arizona.launcher.util.UtilsKt.initZip(mainEntrench);
-        }
-        mainEntrench.connectToTestServer();
+        mainEntrench.withModelsArchive(new MainEntrench$onCreate$2$1(mainEntrench));
         return Unit.INSTANCE;
     }
 
@@ -470,13 +464,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
     static final Unit onCreate$lambda$2(MainEntrench mainEntrench) {
         Context applicationContext = mainEntrench.getApplicationContext();
         Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
-        com.arizona.launcher.util.UtilsKt.checkItemsNameLauncher(applicationContext, FlavorUtilKt.isArizona());
-        if (UtilsKt.getZipFileIcons() == null) {
-            Context applicationContext2 = mainEntrench.getApplicationContext();
-            Intrinsics.checkNotNullExpressionValue(applicationContext2, "getApplicationContext(...)");
-            com.arizona.launcher.util.UtilsKt.initZip(applicationContext2);
-        }
-        mainEntrench.startGame();
+        UtilsKt.checkItemsNameLauncher(applicationContext, FlavorUtilKt.isArizona());
+        mainEntrench.withModelsArchive(new MainEntrench$onCreate$4$1(mainEntrench));
         return Unit.INSTANCE;
     }
 
@@ -499,12 +488,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     static final Unit onCreate$lambda$5(final MainComponent mainComponent, final MainEntrench mainEntrench, Composer composer, int i) {
-        ComposerKt.sourceInformation(composer, "C320@13564L492,320@13545L511:MainEntrench.kt#5ji0rp");
+        ComposerKt.sourceInformation(composer, "C313@13386L492,313@13367L511:MainEntrench.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(-293606799, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous> (MainEntrench.kt:320)");
+                ComposerKt.traceEventStart(-293606799, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous> (MainEntrench.kt:313)");
             }
             ThemeKt.MyApplicationTheme(false, false, ComposableLambdaKt.rememberComposableLambda(1740233277, true, new Function2() {
                 @Override
@@ -522,12 +511,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     public static final Unit onCreate$lambda$5$0(MainComponent mainComponent, MainEntrench mainEntrench, Composer composer, int i) {
-        ComposerKt.sourceInformation(composer, "C321@13582L460:MainEntrench.kt#5ji0rp");
+        ComposerKt.sourceInformation(composer, "C314@13404L460:MainEntrench.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1740233277, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous>.<anonymous> (MainEntrench.kt:321)");
+                ComposerKt.traceEventStart(1740233277, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous>.<anonymous> (MainEntrench.kt:314)");
             }
             ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
             MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.Companion.getStart(), composer, 0);
@@ -554,7 +543,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             Updater.mNsetimpl(mNconstructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
-            ComposerKt.sourceInformationMarkerStart(composer, 1333584607, "C324@13707L16,325@13782L30,326@13855L21,327@13921L23,328@13987L14,322@13611L413:MainEntrench.kt#5ji0rp");
+            ComposerKt.sourceInformationMarkerStart(composer, 1333584607, "C317@13529L16,318@13604L30,319@13677L21,320@13743L23,321@13809L14,315@13433L413:MainEntrench.kt#5ji0rp");
             ComposerKt.sourceInformationMarkerStart(composer, 1982684183, "CC(remember):MainEntrench.kt#9igjgp");
             boolean changedInstance = composer.changedInstance(mainEntrench);
             MainEntrench$onCreate$8$1$1$1$1 rememberedValue = composer.rememberedValue();
@@ -857,9 +846,9 @@ public final class MainEntrench extends Hilt_MainEntrench {
         SharedPreferences sharedPreferences = getSharedPreferences("flavorType", 0);
         Intrinsics.checkNotNullExpressionValue(sharedPreferences, "getSharedPreferences(...)");
         SharedPreferences.Editor edit = sharedPreferences.edit();
-        UtilsKt.set_isArizonaType(FlavorUtilKt.isArizona());
-        UtilsKt.set_isBrazilType(FlavorUtilKt.isBrazil());
-        UtilsKt.set_isDebug(false);
+        ru.mrlargha.commonui.utils.UtilsKt.set_isArizonaType(FlavorUtilKt.isArizona());
+        ru.mrlargha.commonui.utils.UtilsKt.set_isBrazilType(FlavorUtilKt.isBrazil());
+        ru.mrlargha.commonui.utils.UtilsKt.set_isDebug(false);
         if (FlavorUtilKt.isArizona()) {
             edit.putBoolean("isArizonaType", true);
         } else {
@@ -877,20 +866,31 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final void initTracking() {
+        Long mNconstructorimpl;
         try {
-            InstallReferrerClient build = InstallReferrerClient.newBuilder(this).build();
-            Intrinsics.checkNotNullExpressionValue(build, "build(...)");
-            this.referrerClient = build;
-            if (build == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("referrerClient");
-                build = null;
-            }
+            Result.Companion companion = Result.Companion;
+            MainEntrench mainEntrench = this;
+            mNconstructorimpl = Result.mNconstructorimpl(Long.valueOf(getPackageManager().getPackageInfo(getPackageName(), 0).firstInstallTime));
+        } catch (Throwable th) {
+            Result.Companion companion2 = Result.Companion;
+            mNconstructorimpl = Result.mNconstructorimpl(ResultKt.createFailure(th));
+        }
+        if (Result.mNisFailureimpl(mNconstructorimpl)) {
+            mNconstructorimpl = 0L;
+        }
+        final long longValue = ((Number) mNconstructorimpl).longValue();
+        final SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences("SP_NAME", 0);
+        if (sharedPreferences.getLong(PREF_REFERRER_INSTALLED_AT, -1L) == longValue) {
+            return;
+        }
+        try {
+            final InstallReferrerClient build = InstallReferrerClient.newBuilder(getApplicationContext()).build();
             build.startConnection(new InstallReferrerStateListener() {
                 @Override
                 public void onInstallReferrerSetupFinished(int i) {
                     if (i == 0) {
                         Log.d("REFERRER", "RESPONSE_OK");
-                        MainEntrench.this.obtainReferrerDetails();
+                        BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getIO()), null, null, new MainEntrench$initTracking$1$onInstallReferrerSetupFinished$1(MainEntrench.this, build, sharedPreferences, longValue, null), 3, null);
                     } else if (i == 1) {
                         Log.d("REFERRER", "SERVICE_UNAVAILABLE");
                     } else if (i != 2) {
@@ -910,15 +910,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
     }
 
-    public final void obtainReferrerDetails() {
+    public final void obtainReferrerDetails(InstallReferrerClient installReferrerClient, SharedPreferences sharedPreferences, long j) {
         try {
-            SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences("SP_NAME", 0);
-            InstallReferrerClient installReferrerClient = this.referrerClient;
-            InstallReferrerClient installReferrerClient2 = null;
-            if (installReferrerClient == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("referrerClient");
-                installReferrerClient = null;
-            }
             ReferrerDetails installReferrer = installReferrerClient.getInstallReferrer();
             Intrinsics.checkNotNullExpressionValue(installReferrer, "getInstallReferrer(...)");
             Log.d("REFERRER_TAG", "KEY_REFERRER_CLICK_TIMESTAMP - " + installReferrer.getReferrerClickTimestampSeconds());
@@ -929,17 +922,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
             String normalReferrer = MetricsFunsKt.toNormalReferrer(installReferrer2);
             Log.d("REFERRER_TAG", "referrerUrlraw - " + installReferrer2);
             Log.d("REFERRER_TAG", "referrerUrl - " + normalReferrer);
-            sharedPreferences.edit().putString("referrerUrl", normalReferrer).apply();
-            InstallReferrerClient installReferrerClient3 = this.referrerClient;
-            if (installReferrerClient3 == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("referrerClient");
-            } else {
-                installReferrerClient2 = installReferrerClient3;
-            }
-            installReferrerClient2.endConnection();
+            sharedPreferences.edit().putString("referrerUrl", normalReferrer).putLong(PREF_REFERRER_INSTALLED_AT, j).apply();
         } catch (Exception e) {
             FirebaseCrashlytics.getInstance().recordException(e);
             e.printStackTrace();
+        } finally {
+            installReferrerClient.endConnection();
         }
     }
 
@@ -1737,7 +1725,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return FlavorUtilKt.isArizona() && SettingsMenuDefaults.prefs(this).getBoolean(SettingsMenuDefaults.KEY_VICE_CITY_ENABLED, false);
     }
 
-    private final void connectToTestServer() {
+    public final void connectToTestServer() {
         SharedPreferences.Editor edit;
         SharedPreferences.Editor putInt;
         long elapsedRealtime = SystemClock.elapsedRealtime();
@@ -1760,7 +1748,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         if (defaultSharedPreferences != null && (edit = defaultSharedPreferences.edit()) != null && (putInt = edit.putInt(SettingsConstants.PROJECT_ID, serverType.getBackendLaunchCode())) != null) {
             putInt.apply();
         }
-        UtilsKt.saveGameServerPort(mainEntrench, StringsKt.toIntOrNull(ConnectionHolder.INSTANCE.getSettingsData().getPort()));
+        ru.mrlargha.commonui.utils.UtilsKt.saveGameServerPort(mainEntrench, StringsKt.toIntOrNull(ConnectionHolder.INSTANCE.getSettingsData().getPort()));
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
         JSONObject jSONObject = new JSONObject();
         JSONObject put = new JSONObject().put("enabled_vc", viceCityEnabledForGame()).put("server", new JSONObject().put(TtmlNode.ATTR_ID, defaultSharedPreferences != null ? Integer.valueOf(defaultSharedPreferences.getInt(SettingsConstants.PROJECT_ID, 0)) : null).put("serverid", 0));
@@ -1835,7 +1823,15 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return launch$default;
     }
 
-    private final void startGame() {
+    private final void withModelsArchive(Function0<Unit> function0) {
+        if (ru.mrlargha.commonui.utils.UtilsKt.getZipFileIcons() == null) {
+            BuildersKt__Builders_commonKt.launch$default(LifecycleOwnerKt.getLifecycleScope(this), null, null, new MainEntrench$withModelsArchive$1(function0, this, null), 3, null);
+        } else {
+            function0.invoke();
+        }
+    }
+
+    public final void startGame() {
         ServerType serverType;
         SharedPreferences.Editor edit;
         SharedPreferences.Editor putInt;
@@ -1862,7 +1858,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         if (defaultSharedPreferences != null && (edit = defaultSharedPreferences.edit()) != null && (putInt = edit.putInt(SettingsConstants.PROJECT_ID, serverType2.getBackendLaunchCode())) != null) {
             putInt.apply();
         }
-        UtilsKt.saveGameServerPort(mainEntrench, StringsKt.toIntOrNull(ConnectionHolder.INSTANCE.getSelectedServer().getPort()));
+        ru.mrlargha.commonui.utils.UtilsKt.saveGameServerPort(mainEntrench, StringsKt.toIntOrNull(ConnectionHolder.INSTANCE.getSelectedServer().getPort()));
         File externalFilesDir = getExternalFilesDir(null);
         new File((externalFilesDir != null ? externalFilesDir.getPath() : null) + "/SAMP/").mkdirs();
         File externalFilesDir2 = getExternalFilesDir(null);

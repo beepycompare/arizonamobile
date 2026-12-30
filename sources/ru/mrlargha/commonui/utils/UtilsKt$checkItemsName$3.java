@@ -9,7 +9,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import ru.mrlargha.commonui.elements.inventory.domain.InventoryApi;
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.utils.UtilsKt$checkItemsName$3", f = "Utils.kt", i = {1, 2, 2}, l = {570, 572, 579}, m = "invokeSuspend", n = {"exception", "result", "loadedCatalog"}, nl = {571, 573, 584}, s = {"L$0", "L$0", "L$1"}, v = 2)
+@DebugMetadata(c = "ru.mrlargha.commonui.utils.UtilsKt$checkItemsName$3", f = "Utils.kt", i = {1, 2, 2}, l = {566, 568, 575}, m = "invokeSuspend", n = {"exception", "result", "loadedCatalog"}, nl = {567, 569, 580}, s = {"L$0", "L$0", "L$1"}, v = 2)
 final class UtilsKt$checkItemsName$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final InventoryApi $api;
     final String $key;

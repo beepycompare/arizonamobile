@@ -980,26 +980,21 @@ public final class Hud extends SAMPUIElement {
         if (job != null) {
             Job.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        String obj = StringsKt.trim((CharSequence) serverName).toString();
-        String obj2 = StringsKt.trim((CharSequence) StringsKt.substringAfterLast$default(obj, '|', (String) null, 2, (Object) null)).toString();
-        if (obj2.length() != 0) {
-            obj = obj2;
-        }
-        String str3 = obj;
+        String serverNameFromTitle = HudServerTitleKt.serverNameFromTitle(serverName);
         HudPageBinding hudPageBinding = this.binding;
         TextView textView = hudPageBinding.hudServerShieldName;
         if (ru.mrlargha.commonui.utils.UtilsKt.isArizonaType()) {
-            String upperCase = str3.toUpperCase(Locale.ROOT);
+            String upperCase = serverNameFromTitle.toUpperCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
             str = upperCase;
         } else {
-            str = str3;
+            str = serverNameFromTitle;
         }
         textView.setText(str);
         ConstraintLayout hudServerInfoContainer = hudPageBinding.hudServerInfoContainer;
         Intrinsics.checkNotNullExpressionValue(hudServerInfoContainer, "hudServerInfoContainer");
-        String str4 = str3;
-        hudServerInfoContainer.setVisibility(str4.length() > 0 ? 0 : 8);
+        String str3 = serverNameFromTitle;
+        hudServerInfoContainer.setVisibility(str3.length() > 0 ? 0 : 8);
         Picasso.get().cancelRequest(hudPageBinding.hudServerShieldLogo);
         hudPageBinding.hudServerShieldLogo.setImageDrawable(null);
         AppCompatImageView hudServerShieldLogo = hudPageBinding.hudServerShieldLogo;
@@ -1012,10 +1007,10 @@ public final class Hud extends SAMPUIElement {
         }
         textView2.setText(str2);
         hudPageBinding.hudInfoIdValue.setText(String.valueOf(i));
-        if (i2 == 0 && str4.length() == 0) {
+        if (i2 == 0 && str3.length() == 0) {
             return;
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), null, null, new Hud$installHud$2(i3, this, i2, str3, null), 3, null);
+        launch$default = BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), null, null, new Hud$installHud$2(i3, this, i2, serverNameFromTitle, null), 3, null);
         this.serverInfoJob = launch$default;
     }
 

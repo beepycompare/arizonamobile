@@ -35,7 +35,7 @@ public final class BuildInfoSurfaceView extends SurfaceView implements SurfaceHo
         super(context);
         String str;
         Intrinsics.checkNotNullParameter(context, "context");
-        this.text = "arizona, release, app: 1807, " + ("".length() != 0 ? "build: , " : "") + "engine: 4.3.9";
+        this.text = "arizona, release, app: 1808, " + ("".length() != 0 ? "build: , " : "") + "engine: 4.3.9";
         Paint paint = new Paint(1);
         paint.setColor(-1);
         paint.setTypeface(Typeface.MONOSPACE);

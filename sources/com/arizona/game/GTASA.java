@@ -499,7 +499,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     }
 
     public String GetAbstractionVersion() {
-        return "(release) 2.1 - v18.0.7";
+        return "(release) 2.1 - v18.0.8";
     }
 
     public void hideSystemUI() {
@@ -719,7 +719,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
             String str = Build.MANUFACTURER + StringUtils.PROCESS_POSTFIX_DELIMITER + Build.MODEL + StringUtils.PROCESS_POSTFIX_DELIMITER + getUniqueID() + StringUtils.PROCESS_POSTFIX_DELIMITER + (this.notifyChecker.isNotificationEnabled() ? "notify_on" : "notify_off");
             String hwidSourceId = getHwidSourceId();
             String string = PreferenceManager.getDefaultSharedPreferences(this).getString("token", "");
-            Log.i("InitSettingWrapper", "InitSetting called with the following arguments:\n1. Utf8 support: false\n2. Version: (release) 2.1 - v18.0.7\n3. Last element ID: " + UIElementID.getLastUIElementID() + "\n4. Device name: " + str + "\n5. Token: " + string + "\n6. Channels state: " + channelsState);
+            Log.i("InitSettingWrapper", "InitSetting called with the following arguments:\n1. Utf8 support: false\n2. Version: (release) 2.1 - v18.0.8\n3. Last element ID: " + UIElementID.getLastUIElementID() + "\n4. Device name: " + str + "\n5. Token: " + string + "\n6. Channels state: " + channelsState);
             InitSetting(false, UIElementID.getLastUIElementID(), str, string, channelsState, hwidSourceId);
             FirebaseCrashlytics.getInstance().setUserId(getUniqueID());
         } catch (LinkageError e) {
@@ -1578,7 +1578,7 @@ public class GTASA extends JNIActivity implements GameSettingsProvider, CustomKe
     }
 
     public void SwitchStreamerState(final boolean state) {
-        runOnUiThread(new Runnable() {
+        getWindow().getDecorView().post(new Runnable() {
             @Override
             public final void run() {
                 GTASA.this.lambda$SwitchStreamerState$41(state);

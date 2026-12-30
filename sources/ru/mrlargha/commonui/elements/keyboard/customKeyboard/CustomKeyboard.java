@@ -1,7 +1,6 @@
 package ru.mrlargha.commonui.elements.keyboard.customKeyboard;
 
 import android.app.Activity;
-import android.graphics.Rect;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
@@ -10,7 +9,6 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -23,15 +21,18 @@ import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.LazyThreadSafetyMode;
 import kotlin.Metadata;
+import kotlin.Unit;
 import kotlin.collections.SetsKt;
 import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
-@Metadata(d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u000e\u0018\u00002\u00020\u0001:\u0002JKB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0006\u00108\u001a\u000209J\b\u0010:\u001a\u000209H\u0002J\u0006\u0010;\u001a\u00020\u001eJ\u000e\u0010<\u001a\u0002092\u0006\u0010=\u001a\u00020>J\u000e\u0010?\u001a\u0002092\u0006\u0010\"\u001a\u00020#J\u0006\u0010@\u001a\u000209J&\u0010A\u001a\u0002092\u0006\u0010B\u001a\u00020\u00052\u0006\u0010C\u001a\u00020\u001e2\u0006\u0010D\u001a\u00020\u001e2\u0006\u0010E\u001a\u00020\u0005J\u0010\u0010F\u001a\u0002092\u0006\u0010=\u001a\u00020>H\u0002J\b\u0010G\u001a\u000209H\u0002J\b\u0010H\u001a\u000209H\u0002J\b\u0010I\u001a\u000209H\u0002R\u000e\u0010\b\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010(\u001a\u00020)8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b,\u0010-\u001a\u0004\b*\u0010+R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u000201X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u00102\u001a\b\u0012\u0004\u0012\u00020403X\u0082\u0004¢\u0006\u0004\n\u0002\u00105R\u000e\u00106\u001a\u000207X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006L"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/CustomKeyboard;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "activity", "inputLayout", "Landroidx/appcompat/widget/AppCompatImageView;", "inputArea", "Landroid/widget/EditText;", "chatType", "Landroid/widget/TextView;", "currentHistory", "keySlash", "keyNext", "keyOld", "keyBinder", "rpButton", "Landroid/widget/Button;", "nonrpButton", "orgButton", "familyButton", "workButton", "vipButton", "selectButton", "sendButton", "isChat", "", "isBinderShowing", "lastHeightKeyboard", "currentChatType", "inputListener", "Lru/mrlargha/commonui/elements/keyboard/customKeyboard/CustomKeyboard$InputListener;", "viewRect", "Landroid/graphics/Rect;", "mainHandler", "Landroid/os/Handler;", "imm", "Landroid/view/inputmethod/InputMethodManager;", "getImm", "()Landroid/view/inputmethod/InputMethodManager;", "imm$delegate", "Lkotlin/Lazy;", "showKeyboardRunnable", "Ljava/lang/Runnable;", "globalLayoutListener", "Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;", "filters", "", "Landroid/text/InputFilter$LengthFilter;", "[Landroid/text/InputFilter$LengthFilter;", "mKeyboardView", "Landroidx/constraintlayout/widget/ConstraintLayout;", "showKeyboard", "", "hideKeyboard", "getUniqueState", "setString", "str", "", "setInputLayoutForEditText", "removeListener", "setInputLayout", "thisChatType", "type", "thisIsChat", "height", "OnInputEnd", "updateTextByCurrentHistoryLevel", "updateHistoryNavigationButtonsEnabledState", "updateChatTypeLabel", "InputListener", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
+import ru.mrlargha.commonui.utils.WindowLayoutKt;
+@Metadata(d1 = {"\u0000x\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u000e\u0018\u00002\u00020\u0001:\u0002GHB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010.\u001a\u00020/H\u0002J\u0006\u00106\u001a\u00020/J\b\u00107\u001a\u00020/H\u0002J\u0006\u00108\u001a\u00020\u001eJ\u000e\u00109\u001a\u00020/2\u0006\u0010:\u001a\u00020;J\u000e\u0010<\u001a\u00020/2\u0006\u0010\"\u001a\u00020#J\u0006\u0010=\u001a\u00020/J&\u0010>\u001a\u00020/2\u0006\u0010?\u001a\u00020\u00052\u0006\u0010@\u001a\u00020\u001e2\u0006\u0010A\u001a\u00020\u001e2\u0006\u0010B\u001a\u00020\u0005J\u0010\u0010C\u001a\u00020/2\u0006\u0010:\u001a\u00020;H\u0002J\b\u0010D\u001a\u00020/H\u0002J\b\u0010E\u001a\u00020/H\u0002J\b\u0010F\u001a\u00020/H\u0002R\u000e\u0010\b\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010&\u001a\u00020'8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b*\u0010+\u001a\u0004\b(\u0010)R\u000e\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u00100\u001a\b\u0012\u0004\u0012\u00020201X\u0082\u0004¢\u0006\u0004\n\u0002\u00103R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006I"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/CustomKeyboard;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "activity", "inputLayout", "Landroidx/appcompat/widget/AppCompatImageView;", "inputArea", "Landroid/widget/EditText;", "chatType", "Landroid/widget/TextView;", "currentHistory", "keySlash", "keyNext", "keyOld", "keyBinder", "rpButton", "Landroid/widget/Button;", "nonrpButton", "orgButton", "familyButton", "workButton", "vipButton", "selectButton", "sendButton", "isChat", "", "isBinderShowing", "lastHeightKeyboard", "currentChatType", "inputListener", "Lru/mrlargha/commonui/elements/keyboard/customKeyboard/CustomKeyboard$InputListener;", "mainHandler", "Landroid/os/Handler;", "imm", "Landroid/view/inputmethod/InputMethodManager;", "getImm", "()Landroid/view/inputmethod/InputMethodManager;", "imm$delegate", "Lkotlin/Lazy;", "showKeyboardRunnable", "Ljava/lang/Runnable;", "onWindowLayout", "", "filters", "", "Landroid/text/InputFilter$LengthFilter;", "[Landroid/text/InputFilter$LengthFilter;", "mKeyboardView", "Landroidx/constraintlayout/widget/ConstraintLayout;", "showKeyboard", "hideKeyboard", "getUniqueState", "setString", "str", "", "setInputLayoutForEditText", "removeListener", "setInputLayout", "thisChatType", "type", "thisIsChat", "height", "OnInputEnd", "updateTextByCurrentHistoryLevel", "updateHistoryNavigationButtonsEnabledState", "updateChatTypeLabel", "InputListener", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class CustomKeyboard extends SAMPUIElement {
     private final Activity activity;
     private final TextView chatType;
@@ -39,7 +40,6 @@ public final class CustomKeyboard extends SAMPUIElement {
     private int currentHistory;
     private final Button familyButton;
     private final InputFilter.LengthFilter[] filters;
-    private final ViewTreeObserver.OnGlobalLayoutListener globalLayoutListener;
     private final Lazy imm$delegate;
     private final EditText inputArea;
     private final AppCompatImageView inputLayout;
@@ -59,7 +59,6 @@ public final class CustomKeyboard extends SAMPUIElement {
     private final AppCompatImageView selectButton;
     private final AppCompatImageView sendButton;
     private final Runnable showKeyboardRunnable;
-    private final Rect viewRect;
     private final Button vipButton;
     private final Button workButton;
 
@@ -87,7 +86,6 @@ public final class CustomKeyboard extends SAMPUIElement {
         ConstraintLayout constraintLayout;
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
         this.currentHistory = -1;
-        this.viewRect = new Rect();
         this.mainHandler = new Handler(Looper.getMainLooper());
         this.imm$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0() {
             @Override
@@ -101,13 +99,6 @@ public final class CustomKeyboard extends SAMPUIElement {
                 CustomKeyboard.this.mKeyboardView.setVisibility(0);
             }
         };
-        ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
-            @Override
-            public final void onGlobalLayout() {
-                CustomKeyboard.globalLayoutListener$lambda$0(CustomKeyboard.this);
-            }
-        };
-        this.globalLayoutListener = onGlobalLayoutListener;
         this.filters = new InputFilter.LengthFilter[]{new InputFilter.LengthFilter(200)};
         View inflate = targetActivity.getLayoutInflater().inflate(R.layout.chat, (ViewGroup) null);
         Intrinsics.checkNotNull(inflate, "null cannot be cast to non-null type androidx.constraintlayout.widget.ConstraintLayout");
@@ -187,7 +178,7 @@ public final class CustomKeyboard extends SAMPUIElement {
         } else {
             constraintLayout = constraintLayout2;
         }
-        constraintLayout.getViewTreeObserver().addOnGlobalLayoutListener(onGlobalLayoutListener);
+        WindowLayoutKt.doOnGlobalLayoutWhileAttached(constraintLayout, new AnonymousClass2(this));
         appCompatImageView2.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {
@@ -284,24 +275,23 @@ public final class CustomKeyboard extends SAMPUIElement {
         return (InputMethodManager) systemService;
     }
 
-    static final void globalLayoutListener$lambda$0(CustomKeyboard customKeyboard) {
+    public final void onWindowLayout() {
         int height;
         try {
-            customKeyboard.mKeyboardView.getWindowVisibleDisplayFrame(customKeyboard.viewRect);
-            int height2 = customKeyboard.mKeyboardView.getRootView().getHeight();
+            int height2 = this.mKeyboardView.getRootView().getHeight();
             if (height2 <= 0) {
                 return;
             }
-            int i = height2 - customKeyboard.viewRect.bottom;
-            if (customKeyboard.getImm().isAcceptingText() && i > 300 && customKeyboard.lastHeightKeyboard != (height = (height2 - i) - customKeyboard.inputArea.getHeight())) {
-                customKeyboard.setPosition(SAMPUIElement.PositionType.CENTER_TOP, 0, height);
-                customKeyboard.lastHeightKeyboard = height;
+            int keyboardOverlap = WindowLayoutKt.keyboardOverlap(this.mKeyboardView);
+            if (getImm().isAcceptingText() && keyboardOverlap > 300 && this.lastHeightKeyboard != (height = (height2 - keyboardOverlap) - this.inputArea.getHeight())) {
+                setPosition(SAMPUIElement.PositionType.CENTER_TOP, 0, height);
+                this.lastHeightKeyboard = height;
             }
-            customKeyboard.mainHandler.removeCallbacks(customKeyboard.showKeyboardRunnable);
-            customKeyboard.mainHandler.postDelayed(customKeyboard.showKeyboardRunnable, 100L);
+            this.mainHandler.removeCallbacks(this.showKeyboardRunnable);
+            this.mainHandler.postDelayed(this.showKeyboardRunnable, 100L);
         } catch (OutOfMemoryError e) {
-            Log.e(customKeyboard.getCLASS_TAG(), "Unable to update keyboard layout due to low memory", e);
-            customKeyboard.mainHandler.removeCallbacks(customKeyboard.showKeyboardRunnable);
+            Log.e(getCLASS_TAG(), "Unable to update keyboard layout due to low memory", e);
+            this.mainHandler.removeCallbacks(this.showKeyboardRunnable);
         }
     }
 
@@ -427,6 +417,23 @@ public final class CustomKeyboard extends SAMPUIElement {
         Activity activity2 = this.activity;
         Intrinsics.checkNotNull(activity2, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener");
         ((InputListener) activity2).closeKeyboard();
+    }
+
+    @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
+    static final class AnonymousClass2 extends FunctionReferenceImpl implements Function0<Unit> {
+        AnonymousClass2(Object obj) {
+            super(0, obj, CustomKeyboard.class, "onWindowLayout", "onWindowLayout()V", 0);
+        }
+
+        @Override
+        public Unit invoke() {
+            invoke2();
+            return Unit.INSTANCE;
+        }
+
+        public final void invoke2() {
+            ((CustomKeyboard) this.receiver).onWindowLayout();
+        }
     }
 
     static final void _init_$lambda$1(CustomKeyboard customKeyboard, View view) {
